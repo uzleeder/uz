@@ -40,16 +40,26 @@ target and free-form notes. Hostnames are normalised, so pasting
 sources that need no API key and no credentials:
 
 1. **Certificate Transparency** — public certificate logs via crt.sh.
-2. **DNS sweep** — resolves ~250 common labels (`www`, `api`, `academy`, `cdn`,
-   `staging`, …) against your root domain. Add your own labels in Settings.
+2. **DNS sweep** — resolves ~1,100 built-in labels against your root domain:
+   standard infrastructure names (`www`, `api`, `cdn`, `staging`), product and
+   education terms (`academy`, `courses`, `lms`), Uzbek and Russian labels
+   (`talim`, `kurs`, `darslik`, `dokon`, `yangiliklar`), and brand combinations.
+   Add your own in Settings.
+
+   Before trusting a negative result, check that the root has no wildcard DNS:
+   if `anything-random.example.com` resolves, every label will appear to exist
+   and a sweep tells you nothing.
 
 Anything that resolves is added to the inventory. Discovery only queries the
 root domains listed in Settings.
 
 **Checks** (per host, or *Check all*):
 
-- **DNS** — A, AAAA, CNAME, MX, NS and TXT, resolved over DNS-over-HTTPS with
-  the system resolver as a fallback.
+- **DNS** — A, AAAA, CNAME, MX, NS, SOA, CAA and TXT, resolved over
+  DNS-over-HTTPS with the system resolver as a fallback. The SOA contact is
+  surfaced as the **zone operator**, which is how the real DNS provider shows
+  up even when the apex points somewhere else entirely. CAA shows which
+  certificate authorities are permitted to issue for the name.
 - **TLS** — issuer, subject, validity window, days remaining, the names the
   certificate covers, and whether it is actually trusted.
 - **HTTPS** — status code, `Server` header and the full redirect chain, up to

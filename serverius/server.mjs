@@ -161,7 +161,7 @@ async function httpsJson(url, {timeout = 45000, cap = 8 * 1024 * 1024} = {}) {
 }
 
 /* ---------------------------------- probes -------------------------------- */
-const TYPES = {A: 1, AAAA: 28, CNAME: 5, MX: 15, TXT: 16, NS: 2};
+const TYPES = {A: 1, AAAA: 28, CNAME: 5, MX: 15, TXT: 16, NS: 2, SOA: 6, CAA: 257};
 const RESOLVERS = ['https://dns.google/resolve', 'https://cloudflare-dns.com/dns-query'];
 let rr = 0;
 
@@ -182,9 +182,15 @@ async function resolveType(host, type) {
     } catch {}
   }
   try {
-    const fn = {A: 'resolve4', AAAA: 'resolve6', CNAME: 'resolveCname', MX: 'resolveMx', TXT: 'resolveTxt', NS: 'resolveNs'}[type];
+    const fn = {A: 'resolve4', AAAA: 'resolve6', CNAME: 'resolveCname', MX: 'resolveMx', TXT: 'resolveTxt', NS: 'resolveNs', SOA: 'resolveSoa', CAA: 'resolveCaa'}[type];
+    if (!fn) return {ok: false, status: -1, answers: [], chain: [], via: 'system', error: 'unsupported'};
     const out = await dnsp[fn](host);
-    const answers = out.map(v => typeof v === 'string' ? v : v.exchange ? `${v.priority} ${v.exchange}` : Array.isArray(v) ? v.join('') : String(v));
+    const list = Array.isArray(out) ? out : [out];
+    const answers = list.map(v => typeof v === 'string' ? v
+      : v.exchange ? `${v.priority} ${v.exchange}`
+      : Array.isArray(v) ? v.join('')
+      : v.nsname ? `${v.nsname} ${v.hostmaster}`
+      : JSON.stringify(v));
     return {ok: true, status: 0, answers, chain: [], via: 'system'};
   } catch (e) {
     return {ok: false, status: -1, answers: [], chain: [], via: 'system', error: e.code || e.message};
@@ -193,9 +199,11 @@ async function resolveType(host, type) {
 
 async function probeDns(host) {
   const out = {};
-  for (const type of ['A', 'AAAA', 'CNAME', 'MX', 'TXT', 'NS']) out[type] = await resolveType(host, type);
+  for (const type of ['A', 'AAAA', 'CNAME', 'MX', 'TXT', 'NS', 'SOA', 'CAA']) out[type] = await resolveType(host, type);
   const live = out.A.answers.length > 0 || out.AAAA.answers.length > 0 || out.CNAME.answers.length > 0;
-  return {live, via: out.A.via, records: Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.answers])), chain: out.A.chain, error: out.A.error || ''};
+  const soa = (out.SOA.answers[0] || '').split(/\s+/);
+  const operator = soa[1] ? soa[1].replace(/\.$/, '').replace(/^([^.]+)\./, '$1@') : '';
+  return {live, operator, via: out.A.via, records: Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.answers])), chain: out.A.chain, error: out.A.error || ''};
 }
 
 async function probeTls(host) {
@@ -301,7 +309,89 @@ async function runCheck(id) {
  *  2. A DNS sweep of common labels over DoH against your own domain.
  * Both only read public data about domains you list as yours.
  * ------------------------------------------------------------------------- */
-export const WORDLIST = ('www,mail,api,app,admin,academy,code,blog,shop,store,dev,staging,stage,test,demo,beta,cdn,static,assets,img,images,media,files,download,docs,doc,help,support,status,m,mobile,web,portal,dashboard,panel,cpanel,webmail,smtp,imap,pop,ns,ns1,ns2,ns3,dns,mx,mx1,ftp,sftp,vpn,git,gitlab,ci,build,deploy,registry,db,database,sql,mysql,postgres,redis,mongo,cache,auth,login,sso,id,account,accounts,user,users,my,client,clients,customer,partner,ads,analytics,metrics,grafana,kibana,logs,monitor,monitoring,uptime,health,v1,v2,old,new,legacy,backup,archive,news,press,events,community,forum,chat,meet,video,stream,live,tv,music,podcast,learn,learning,school,course,courses,edu,student,students,teacher,exam,quiz,lab,labs,sandbox,playground,internal,intranet,office,hr,finance,billing,pay,payment,payments,checkout,cart,order,orders,invoice,crm,erp,wiki,kb,faq,contact,careers,jobs,team,go,link,links,short,redirect,track,email,newsletter,campaign,promo,offer,deal,sale,uz,ru,en,maxcode,max,leeder,uzleeder,project,projects,portfolio,resume,cv,me,home,main,site,www2,secure,ssl,gateway,proxy,edge,origin,lb,node,server,srv,host,k8s,cluster,docker,bot,telegram,tg,discord,slack,cloud,s3,storage,drive,share,upload,uploads,public,next,preview,canary,prod,production,qa,uat,ops,devops,infra,tools,report,reports,data,bi,ai,ml,gpt,chatbot,assistant,search,map,maps,weather,cal,calendar,book,booking,ticket,tickets,desk,service,services,market,marketplace,seller,vendor,stock,inventory,price,pricing,plans,trial,premium,pro,vip').split(',');
+export const WORDLIST = ('about,academia,academy,academy-academy,academy-admin,academy-ai,academy-api,academy-app,academy-blog,' +
+  'academy-center,academy-cloud,academy-code,academy-data,academy-dev,academy-docs,academy-edu,academy-hub,' +
+  'academy-lab,academy-learn,academy-leeder,academy-mail,academy-max,academy-maxcode,academy-news,academy-panel,' +
+  'academy-pay,academy-portal,academy-shop,academy-team,academy-test,academy-uz,academy-uzleeder,account,' +
+  'accounting,accounts,ad,adm,admin,admin-academy,admin-leeder,admin-max,admin-maxcode,admin-uz,admin-uzleeder,' +
+  'administrator,ads,adv,advert,advertising,affiliate,agent,ai,ai-academy,ai-leeder,ai-max,ai-maxcode,ai-uz,' +
+  'ai-uzleeder,akademiya,alert,alerts,aloqa,alpha,analytics,andijan,android,ap-south,ap1,apac,apache,api,' +
+  'api-academy,api-dev,api-leeder,api-max,api-maxcode,api-staging,api-test,api-uz,api-uzleeder,api1,api2,api3,' +
+  'api4,api5,apiv1,apiv2,app,app-academy,app-leeder,app-max,app-maxcode,app-uz,app-uzleeder,app1,app2,app3,app4,' +
+  'app5,application,appointment,apps,archive,archives,article,articles,asia,asosiy,asset,assets,assistant,audio,' +
+  'auth,authentication,autoconfig,autodiscover,back,backend,backup,backups,bak,balancer,bank,banner,basic,' +
+  'basket,bastion,beta,bill,billing,bitbucket,biz,blog,blog-academy,blog-leeder,blog-max,blog-maxcode,blog-uz,' +
+  'blog-uzleeder,blogs,board,boglanish,book,booking,bootcamp,bosh,bot,bots,bounce,box,bozor,broker,bucket,build,' +
+  'builds,bukhara,buyurtma,buyurtmalar,ca,cache,caddy,cal,calendar,call,calls,campaign,campus,canary,canvas,' +
+  'cart,catalog,catalogue,cd,cdn,cdn1,cdn2,cdn3,cdn4,cdn5,center-academy,center-leeder,center-max,' +
+  'center-maxcode,center-uz,center-uzleeder,central,cert,certificate,chat,chatbot,checkout,chiqish,ci,class,' +
+  'classes,classroom,client,clients,clock,cloud-academy,cloud-leeder,cloud-max,cloud-maxcode,cloud-uz,' +
+  'cloud-uzleeder,cluster,cms,code,code-academy,code-leeder,code-max,code-maxcode,code-uz,code-uzleeder,coder,' +
+  'codes,coding,colab,college,comment,comments,commerce,community,conference,console,contact,containers,corp,' +
+  'corporate,course,courses,cpanel,cpanel1,cpcalendars,cpcontacts,crm,cron,customer,customers,cv,cyrillic,dars,' +
+  'darslar,darslik,darsliklar,dash,dashboard,dastur,dasturchi,dasturlash,data,data-academy,data-leeder,data-max,' +
+  'data-maxcode,data-science,data-uz,data-uzleeder,database,db,db1,db2,db3,db4,db5,deal,deals,demo,deploy,' +
+  'deployment,desk,dev,dev-academy,dev-leeder,dev-max,dev-maxcode,dev-uz,dev-uzleeder,dev1,dev2,dev3,dev4,dev5,' +
+  'devel,develop,developer,developers,development,directadmin,discord,discount,discuss,discussion,disk,dkim,' +
+  'dmarc,dns,dns1,dns2,doc,docker,docs,docs-academy,docs-leeder,docs-max,docs-maxcode,docs-uz,docs-uzleeder,' +
+  'documentation,dokon,dori,drive,drupal,east,ecommerce,edge,edu,edu-academy,edu-leeder,edu-max,edu-maxcode,' +
+  'edu-uz,edu-uzleeder,education,elastic,elasticsearch,email,emea,employee,en,eng,english,enterpriseenrollment,' +
+  'enterpriseregistration,erp,eu,eu1,event,events,exam,exams,external,facebook,faq,fergana,file,files,' +
+  'fileserver,film,filmlar,finance,firewall,first,forum,forums,free,ftp,ftps,fw,gateway,geo,git,gitea,github,' +
+  'gitlab,go,gold,gpt,grafana,graphql,grpc,guide,guides,gw,gw1,gw2,gw3,gw4,gw5,haproxy,haqimizda,health,' +
+  'healthcheck,help,helpdesk,hidden,hisob,hisobot,home,host,host1,hr,hub-academy,hub-leeder,hub-max,hub-maxcode,' +
+  'hub-uz,hub-uzleeder,id,identity,im,image,images,imap,img,img1,img2,img3,img4,img5,index,instagram,instance,' +
+  'institut,internal,internal1,internet,intranet,invoice,invoices,ios,ish,ishlar,jamoa,jenkins,jizzakh,job,jobs,' +
+  'joomla,jump,jupyter,k8s,kafka,karta,kb,key,keycloak,keys,kibana,kirish,kitob,kitoblar,knowledge,kompyuter,kr,' +
+  'kredit,kube,kubernetes,kurs,kurslar,kurslari,l,lab-academy,lab-leeder,lab-max,lab-maxcode,lab-uz,' +
+  'lab-uzleeder,lat,lb,lb1,lb2,lb3,lb4,lb5,ldap,learn,learn-academy,learn-leeder,learn-max,learn-maxcode,' +
+  'learn-uz,learn-uzleeder,learning,leeder,leeder-academy,leeder-admin,leeder-ai,leeder-api,leeder-app,' +
+  'leeder-blog,leeder-center,leeder-cloud,leeder-code,leeder-data,leeder-dev,leeder-docs,leeder-edu,leeder-hub,' +
+  'leeder-lab,leeder-learn,leeder-mail,leeder-news,leeder-panel,leeder-pay,leeder-portal,leeder-shop,' +
+  'leeder-team,leeder-test,legacy,lesson,lessons,link,linkedin,links,live,live1,llm,lms,location,locations,log,' +
+  'logging,login,logs,loyiha,loyihalar,lyncdiscover,m,mablag,machine,magazin,mahsulot,mahsulotlar,mail,' +
+  'mail-academy,mail-leeder,mail-max,mail-maxcode,mail-uz,mail-uzleeder,mail1,mail2,mail3,mail4,mail5,mailer,' +
+  'mails,main,maktab,manage,management,manager,manual,map,maps,maqola,maqolalar,mariadb,market,marketplace,max,' +
+  'max-academy,max-admin,max-ai,max-api,max-app,max-blog,max-center,max-cloud,max-code,max-data,max-dev,' +
+  'max-docs,max-edu,max-hub,max-lab,max-learn,max-mail,max-news,max-panel,max-pay,max-portal,max-shop,max-team,' +
+  'max-test,maxcode,maxcode-academy,maxcode-admin,maxcode-ai,maxcode-api,maxcode-app,maxcode-blog,' +
+  'maxcode-center,maxcode-cloud,maxcode-code,maxcode-data,maxcode-dev,maxcode-docs,maxcode-edu,maxcode-hub,' +
+  'maxcode-lab,maxcode-learn,maxcode-mail,maxcode-news,maxcode-panel,maxcode-pay,maxcode-portal,maxcode-shop,' +
+  'maxcode-team,maxcode-test,maxs,me,media,meet,meeting,memcache,memcached,message,messages,messenger,metrics,' +
+  'ml,mob,mobile,model,models,mongo,mongodb,monitor,monitoring,moodle,mta,music,musiqa,mx,mx1,mx2,mx3,mx4,mx5,' +
+  'my,mysql,nagios,namangan,nameserver,narx,narxlar,navoi,new,news,news-academy,news-leeder,news-max,' +
+  'news-maxcode,news-uz,news-uzleeder,newsletter,next,nginx,nlp,node,node1,node2,node3,node4,node5,north,' +
+  'notebook,ns,ns1,ns2,ns3,ns4,ns5,nukus,oauth,offer,offers,office,oidc,old,one,oqituvchi,oquv,order,orders,' +
+  'origin,oyin,oyinlar,panel,panel-academy,panel-leeder,panel-max,panel-maxcode,panel-uz,panel-uzleeder,partner,' +
+  'partner1,partners,pay,pay-academy,pay-leeder,pay-max,pay-maxcode,pay-uz,pay-uzleeder,payment,payments,pays,' +
+  'phone,photo,photos,pics,pictures,pipeline,pixel,pki,plesk,plus,pod,podcast,pop,pop3,portal,portal-academy,' +
+  'portal-leeder,portal-max,portal-maxcode,portal-uz,portal-uzleeder,portfolio,post,postgres,postgresql,posts,' +
+  'premium,press,preview,price,pricing,private,pro,prod,product,production,products,profil,profile,profiles,' +
+  'program,programming,project,projects,prometheus,promo,proxies,proxy,public,pul,pwa,qa,qarshi,qollanma,' +
+  'qoʻllanma,queue,quiz,quizzes,r,rabbit,rabbitmq,radio,rdp,redirect,redis,referral,register,registry,relay,' +
+  'release,release1,releases,remote,repo,repos,reservation,reserve,resolver,rest,resume,router,royxat,royxatdan,' +
+  'rpc,ru,runner,rus,russian,s,s1,s2,s3,s4,s5,sahifa,sale,sales,salomatlik,samarkand,saml,sandbox,savdo,sayt,' +
+  'scheduler,school,schools,search,second,secret,secret1,secrets,secure,security,sentry,server,server1,server2,' +
+  'service,servicedesk,services,sftp,share,shares,shop,shop-academy,shop-leeder,shop-max,shop-maxcode,shop-uz,' +
+  'shop-uzleeder,shopping,short,shortener,signin,signup,silver,sip,site,sites,slack,smtp,smtp1,smtp2,smtp3,' +
+  'smtp4,smtp5,social,socket,sockets,solr,south,spf,sport,srv,srv1,srv2,srv3,srv4,srv5,ssh,sshd,ssl,sso,staff,' +
+  'stage,stage1,stage2,stage3,stage4,stage5,staging,static,statistics,stats,status,stg,storage,store,stream,' +
+  'streaming,student,students,studies,study,subscribe,subscription,sugurta,supplier,support,svn,swarm,switch,t,' +
+  'tablet,talaba,talim,talimi,talk,tarmoq,tashkent,task,tasks,taʼlim,teacher,teachers,team,team-academy,' +
+  'team-leeder,team-max,team-maxcode,team-uz,team-uzleeder,teams,telegram,temp,termez,test,test-academy,' +
+  'test-leeder,test-max,test-maxcode,test-uz,test-uzleeder,test1,test2,test3,test4,test5,testing,tests,texnika,' +
+  'texnologiya,tg,three,tibbiyot,ticket,tickets,tiktok,time,tls,tmp,token,tolov,tolovlar,toshkent,track,' +
+  'tracking,traefik,train,trainer,training,trial,tutor,tutors,tv,twitter,two,uat,uni,universitet,university,' +
+  'uptime,urgench,url,urls,us,us1,user,users,uz,uz-academy,uz-admin,uz-ai,uz-api,uz-app,uz-blog,uz-center,' +
+  'uz-cloud,uz-code,uz-data,uz-dev,uz-docs,uz-edu,uz-hub,uz-lab,uz-learn,uz-mail,uz-news,uz-panel,uz-pay,' +
+  'uz-portal,uz-shop,uz-team,uz-test,uz1,uzb,uzbek,uzbekistan,uzleeder,uzleeder-academy,uzleeder-admin,' +
+  'uzleeder-ai,uzleeder-api,uzleeder-app,uzleeder-blog,uzleeder-center,uzleeder-cloud,uzleeder-code,' +
+  'uzleeder-data,uzleeder-dev,uzleeder-docs,uzleeder-edu,uzleeder-hub,uzleeder-lab,uzleeder-learn,uzleeder-mail,' +
+  'uzleeder-news,uzleeder-panel,uzleeder-pay,uzleeder-portal,uzleeder-shop,uzleeder-team,uzleeder-test,v1,v2,v3,' +
+  'v4,varnish,vault,veb,vendor,vendors,version,viber,video,videos,vip,vision,vk,vm,vm1,vpn,vpn1,vpn2,vpn3,vpn4,' +
+  'vpn5,w,waf,weather,web,web1,web2,web3,web4,web5,webapp,webdisk,webinar,webmail,west,whatsapp,whm,wiki,' +
+  'wordpress,worker,workers,wp,ws,wss,ww,www,www1,www2,www3,www4,www5,x,xizmat,xizmatlar,yangilik,yangiliklar,' +
+  'yordam,youtube,zabbix,zoom').split(',');
 
 function labels() {
   const extra = String(store.settings.wordlist || '').split(/[\s,\n]+/).map(w => w.trim().toLowerCase()).filter(Boolean);
@@ -472,8 +562,8 @@ function hostPage(h, csrf) {
 <a class="button secondary" href="https://${esc(h.host)}/" target="_blank" rel="noopener noreferrer">Open ↗</a></div></div>
 ${c ? `${c.notes?.length ? `<section class="alerts">${c.notes.map(n => `<p class="alert ${esc(c.state)}">${esc(n)}</p>`).join('')}</section>` : '<p class="notice">Last check found no problems.</p>'}
 <div class="panels">
-<section class="panel"><h2>DNS</h2><p class="muted">resolved via ${esc(c.dns?.via || '—')}</p>
-${['A', 'AAAA', 'CNAME', 'MX', 'NS', 'TXT'].map(t => `<div class="kv"><span>${t}</span><div class="mono">${(rec[t] || []).length ? (rec[t] || []).map(v => esc(String(v).slice(0, 180))).join('<br>') : '<span class="muted">—</span>'}</div></div>`).join('')}</section>
+<section class="panel"><h2>DNS</h2><p class="muted">resolved via ${esc(c.dns?.via || '—')}${c.dns?.operator ? ' · zone operated by <strong>' + esc(c.dns.operator) + '</strong>' : ''}</p>
+${['A', 'AAAA', 'CNAME', 'MX', 'NS', 'SOA', 'CAA', 'TXT'].map(t => `<div class="kv"><span>${t}</span><div class="mono">${(rec[t] || []).length ? (rec[t] || []).map(v => esc(String(v).slice(0, 180))).join('<br>') : '<span class="muted">—</span>'}</div></div>`).join('')}</section>
 <section class="panel"><h2>TLS certificate</h2>${c.tls?.available
       ? `<div class="kv"><span>Subject</span><div class="mono">${esc(c.tls.subject || '—')}</div></div>
 <div class="kv"><span>Issuer</span><div class="mono">${esc(c.tls.issuer || '—')}</div></div>
