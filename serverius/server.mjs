@@ -817,5 +817,21 @@ export const server = http.createServer(async (req, res) => {
 });
 
 if (process.env.NODE_ENV !== 'test') {
+  // A port clash is the most common first-run problem, so explain it rather
+  // than letting Node print an unhandled 'error' event and a stack trace.
+  server.on('error', e => {
+    if (e.code === 'EADDRINUSE') {
+      console.error(`Port ${PORT} is already in use — something else is listening on it.`);
+      console.error(`Either stop that program, or start Serverius on another port:`);
+      console.error(`  PORT=${PORT + 1} npm start`);
+      console.error(`(or set PORT in the .env file next to this app)`);
+    } else if (e.code === 'EACCES') {
+      console.error(`Not allowed to listen on port ${PORT}. Ports below 1024 need elevated rights; pick a higher one:`);
+      console.error(`  PORT=1234 npm start`);
+    } else {
+      console.error('Could not start Serverius:', e.message);
+    }
+    process.exit(1);
+  });
   server.listen(PORT, HOST, () => console.log(`Serverius listening on http://${HOST}:${PORT}  (data: ${storePath})`));
 }
