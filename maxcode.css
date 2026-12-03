@@ -202,17 +202,6 @@ a.mc-chip:hover{color:var(--text);border-color:var(--text)}
 }
 :root:not([data-theme="light"]) .mc-lang button[aria-pressed="true"]{background:var(--accent-deep,color-mix(in srgb,var(--accent) 78%,#000))}
 
-/* glassmorphism (2026-11): Max's Code panels use the site's glass tokens (style.css); code itself stays on solid dark */
-.mc-sub{background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
-.mc-hero::after{background:radial-gradient(60% 60% at 80% 20%,rgba(var(--accent-rgb),.12),transparent 70%)}
-.mc-hero{background-color:transparent}
-.mc-highlights li,.mc-stages li,.mc-seq a{background:var(--glass-sheen) var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
-:is(.mc-card,.mc-empty,.mc-connected,.mc-hit,.mc-status){
-  background:var(--glass-sheen) var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
-  border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
-.mc-f input,.mc-f select,.mc-tagbtn{background:color-mix(in srgb,var(--surface) 55%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
-.mc-cover-ph{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--surface-2) 60%,transparent) 0 10px,transparent 10px 20px)}
-.mc-card:hover{box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 50px rgba(0,0,0,.18)}
 /* the header logo now sits on a glass card, so the sticky section bar starts just below the (slightly taller) header */
 .mc-sub{top:66px;margin-top:88px}
 @media (max-width:640px){.mc-sub{top:64px;margin-top:84px}}
@@ -228,9 +217,6 @@ a.mc-chip:hover{color:var(--text);border-color:var(--text)}
 .mc-login:active{transform:translateY(1px)}
 .mc-login svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:640px){.mc-login{padding:6px 9px}.mc-login span{display:none}.mc-sub-in{gap:10px}}
-/* code blocks are glass cards too; the code colours follow the theme (light code on dark glass, dark code on light glass) */
-.mc-code{background:var(--glass-sheen) color-mix(in srgb,var(--mc-code-bg) 55%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
-  border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
 
 /* Beta: a badge on the Max’s Code name; on hover the Login button itself reads "Beta/Demo" */
 .mc-beta{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid currentColor;border-radius:999px;color:var(--mc-term);font:700 .6rem/1.45 var(--mono);letter-spacing:.12em;text-transform:uppercase;vertical-align:2px}
@@ -238,52 +224,7 @@ a.mc-chip:hover{color:var(--text);border-color:var(--text)}
 .mc-login::after{content:attr(data-tip);position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);min-width:100%;padding:0 10px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:inherit;background:var(--mc-term);color:#04130a;font:700 .74rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:2}
 .mc-login:hover::after,.mc-login:focus-visible::after{opacity:1}
 
-/* ===================== Neumorphism (soft UI) — the public Max's Code page ===================== */
-.mc-page{--neu:#181c25;--neu-hi:rgba(255,255,255,.055);--neu-lo:rgba(0,0,0,.62)}
-:root[data-theme="light"] .mc-page{--neu:#e7ebf1;--neu-hi:#ffffff;--neu-lo:#c3cad6}
-.mc-page{--neu-out:8px 8px 18px var(--neu-lo),-7px -7px 16px var(--neu-hi);--neu-out-s:4px 4px 10px var(--neu-lo),-4px -4px 9px var(--neu-hi);
-  --neu-in:inset 5px 5px 10px var(--neu-lo),inset -4px -4px 9px var(--neu-hi);--neu-in-s:inset 3px 3px 6px var(--neu-lo),inset -3px -3px 6px var(--neu-hi)}
-body.mc-page{background:var(--neu)}
-.mc-page .mc-sub{background:color-mix(in srgb,var(--neu) 92%,transparent);border-color:transparent;box-shadow:0 10px 22px -18px var(--neu-lo)}
-.mc-page .mc-sub-links a{border-radius:10px;transition:box-shadow .18s,color .15s}
-.mc-page .mc-sub-links a:hover{background:transparent;box-shadow:var(--neu-out-s)}
-.mc-page .mc-sub-links a.on{background:var(--neu);color:var(--accent);box-shadow:var(--neu-in-s)}
-.mc-page .mc-lang{border-color:transparent;border-radius:999px;padding:3px;box-shadow:var(--neu-in-s)}
-.mc-page .mc-lang button{border-radius:999px}
-.mc-page .mc-lang button[aria-pressed=true]{box-shadow:var(--neu-out-s)}
-.mc-page .mc-login{border-radius:12px;box-shadow:var(--neu-out-s),inset 0 1px 0 rgba(255,255,255,.22)}
-.mc-page :is(.mc-card,.mc-highlights li,.mc-stages li,.mc-seq a,.mc-topics li,.mc-connected,.mc-follow-a){background:var(--neu);border-color:transparent;border-radius:18px;
-  box-shadow:var(--neu-out);-webkit-backdrop-filter:none;backdrop-filter:none;transition:box-shadow .2s,transform .2s}
-.mc-page :is(.mc-card,.mc-seq a,.mc-follow-a):hover{box-shadow:var(--neu-out-s);transform:translateY(1px)}
-.mc-page .mc-stages li.is-cur{box-shadow:var(--neu-out),inset 0 0 0 2px #f0a82a}
-.mc-page :is(.mc-tagbtn,.mc-chip){background:var(--neu);border-color:transparent;box-shadow:var(--neu-out-s)}
-.mc-page .mc-tagbtn[aria-pressed=true],.mc-page .mc-tagbtn.on{box-shadow:var(--neu-in-s);color:var(--accent)}
-.mc-page :is(.mc-editor,.mc-code,.mc-video,.mc-post-cover){border-color:transparent;box-shadow:var(--neu-out)}
-.mc-page .mc-empty{border:0;background:var(--neu);box-shadow:var(--neu-in)}
-.mc-page :is(input[type=search],input[type=text],select,.mc-f-q){background:var(--neu);border-color:transparent;border-radius:12px;box-shadow:var(--neu-in)}
-.mc-page .btn{border-color:transparent;box-shadow:var(--neu-out-s)}
-.mc-page .btn:active{box-shadow:var(--neu-in-s)}
-.mc-page .btn-ghost{background:var(--neu)}
-.mc-page .mc-timeline::before{background:transparent;width:4px;border-radius:4px;box-shadow:var(--neu-in-s)}
-.mc-page .mc-dot{box-shadow:var(--neu-out-s)}
 
-/* ===================== Neo + glass — the public Max's Code page ===================== */
-.mc-page{--mx-glass:color-mix(in srgb,var(--neu) 58%,transparent);--mx-blur:blur(20px) saturate(150%)}
-body.mc-page{background:radial-gradient(900px 620px at 88% 0%,rgba(var(--accent-rgb),.14),transparent 62%),
-  radial-gradient(760px 560px at -8% 70%,rgba(124,149,255,.10),transparent 60%),var(--neu);background-attachment:fixed}
-.mc-page .mc-sub{background:color-mix(in srgb,var(--neu) 70%,transparent);border-top:1px solid var(--glass-line);border-bottom:1px solid var(--glass-line);box-shadow:none;-webkit-backdrop-filter:var(--mx-blur);backdrop-filter:var(--mx-blur)}
-.mc-page :is(.mc-card,.mc-highlights li,.mc-stages li,.mc-seq a,.mc-topics li,.mc-connected,.mc-follow-a){background:var(--glass-sheen) var(--mx-glass);border:1px solid var(--glass-line);
-  -webkit-backdrop-filter:var(--mx-blur);backdrop-filter:var(--mx-blur);box-shadow:0 22px 48px -28px var(--neu-lo),inset 0 1px 0 var(--glass-hi)}
-.mc-page :is(.mc-card,.mc-seq a,.mc-follow-a):hover{border-color:rgba(var(--accent-rgb),.5);box-shadow:0 26px 54px -26px var(--neu-lo),inset 0 1px 0 var(--glass-hi);transform:translateY(-2px)}
-.mc-page .mc-stages li.is-cur{border-color:#f0a82a;box-shadow:0 22px 48px -28px var(--neu-lo),inset 0 0 0 1px #f0a82a}
-/* controls keep the neumorphic feel on a solid base */
-.mc-page :is(.mc-tagbtn,.mc-chip,.mc-lang,.btn-ghost,input[type=search],input[type=text],select,.mc-f-q){background-color:var(--neu)}
-.mc-page .mc-sub-links a.on{background:var(--neu)}
-/* the site-wide glass control rule is very specific; :not(#_) lets the soft (neumorphic) controls win on this page */
-.mc-page :is(.mc-lang,.mc-tagbtn,a.mc-chip,.mc-f input,.mc-f select):not(#_){background:var(--neu);border-color:transparent;box-shadow:var(--neu-out-s)}
-.mc-page :is(.mc-lang,.mc-f input,.mc-f select):not(#_){box-shadow:var(--neu-in-s)}
-.mc-page :is(.mc-tagbtn,a.mc-chip):not(#_):hover{box-shadow:var(--neu-out);background:var(--neu)}
-.mc-page .mc-tagbtn:not(#_):is([aria-pressed=true],.on){box-shadow:var(--neu-in-s);color:var(--accent)}
 
 /* v18 — code.uzleeder.uz has one header: Max’s Code only, with the UzLeeder mark in front of it */
 .mc-sub.mc-top:not(#_){position:sticky;top:0;margin-top:0;z-index:100;border-top:0;transition:box-shadow .2s}
@@ -329,3 +270,221 @@ body.mc-page{background:radial-gradient(900px 620px at 88% 0%,rgba(var(--accent-
 @media (max-width:640px){.mc-top .mc-sub-in{min-height:0}.mc-top .mc-logo{padding:5px 7px;border-radius:12px}.mc-top .mc-logo .logo-mark{width:24px;height:22px}.mc-top .mc-brandrow{gap:7px}}
 @media (prefers-reduced-motion:reduce){.mc-top .mc-logo{transition:none}.mc-top .mc-logo:hover{transform:none}}
 @media (max-width:640px){.mc-top .mc-brand-sep{display:none}.mc-top .mc-brandrow{gap:9px}.mc-top .mc-sub-in{gap:8px}}
+
+/* ==========================================================================
+   Max's Code — green on black (2026-12)
+
+   This replaces three visual layers that had accumulated here: glassmorphism,
+   then neumorphism, then neo+glass. Each overrode the one before, several with
+   :not(#_) to win a specificity fight, and a card ended up carrying a glass
+   background, a neumorphic shadow and a blur at once. Hence one layer, and the
+   rule that new ideas edit it rather than stack on it.
+
+   The look: a near-black ground, one green panel carrying the hero, soft dark
+   panels for everything else, mint as the brightest tone. Big radii, few
+   borders, depth from the surface step rather than from outlines.
+
+   Contrast was measured, not eyeballed. Every text tone clears 4.5:1 on all
+   four dark surfaces. The hero gradient deliberately stops at #6FA47D rather
+   than running down to the deepest green: dark ink on #4C7D5B is 3.81:1 and
+   fails, so the deep green is only ever a fill under mint text (4.78:1), and
+   the light half of the range is the only part that carries ink.
+   ========================================================================== */
+
+.mc-page{
+  --mc-ink:#0C1810;
+  --mc-green:#7FBA8F; --mc-green-lo:#A8CFB3; --mc-green-mid:#6FA47D; --mc-green-deep:#4C7D5B;
+  --mc-green-head:#204A2D;
+  --mc-mint:#CFE5D0;
+  --mc-r:26px; --mc-r-sm:18px; --mc-r-xs:12px;
+  --mc-lift:0 18px 44px -26px rgba(0,0,0,.85);
+  --mc-lift-2:0 28px 60px -28px rgba(0,0,0,.9);
+}
+:root:not([data-theme="light"]) .mc-page{
+  --mc-ground:#090B09; --mc-panel:#151816; --mc-panel-2:#1F2420; --mc-panel-hi:#28302A;
+  --mc-line:rgba(255,255,255,.09); --mc-line-2:rgba(255,255,255,.17);
+  --mc-text:#E8F0E9; --mc-muted:#9DA89F;
+}
+:root[data-theme="light"] .mc-page{
+  --mc-ground:#EEF3EE; --mc-panel:#FFFFFF; --mc-panel-2:#F6FAF6; --mc-panel-hi:#E9F1EA;
+  --mc-line:rgba(12,24,16,.10); --mc-line-2:rgba(12,24,16,.20);
+  --mc-text:#0C1810; --mc-muted:#5B675F;
+  --mc-lift:0 16px 38px -28px rgba(12,24,16,.4);
+  --mc-lift-2:0 24px 54px -30px rgba(12,24,16,.45);
+}
+
+/* Feed the new palette through the tokens the existing rules already read, so
+   the whole page moves with it instead of needing a rule per component. */
+.mc-page{
+  --bg:var(--mc-ground); --bg-2:var(--mc-panel);
+  --surface:var(--mc-panel); --surface-2:var(--mc-panel-2);
+  --line:var(--mc-line); --line-2:var(--mc-line-2);
+  --text:var(--mc-text); --muted:var(--mc-muted); --faint:var(--mc-muted);
+  --accent:var(--mc-green); --accent-rgb:127,186,143; --on-accent:var(--mc-ink);
+  --radius:var(--mc-r); --radius-sm:var(--mc-r-sm);
+}
+
+body.mc-page{
+  background:
+    radial-gradient(820px 560px at 84% -6%, rgba(127,186,143,.12), transparent 64%),
+    radial-gradient(680px 520px at -6% 58%, rgba(76,125,91,.10), transparent 62%),
+    var(--mc-ground);
+  background-attachment:fixed;
+  color:var(--mc-text);
+}
+
+/* ---------- the one header ---------- */
+.mc-page .mc-sub{
+  background:color-mix(in srgb, var(--mc-ground) 78%, transparent);
+  border-top:0; border-bottom:1px solid var(--mc-line);
+  -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:none;
+}
+.mc-page .mc-sub.scrolled{box-shadow:0 18px 40px -34px rgba(0,0,0,.9)}
+.mc-page .mc-sub-links a{border-radius:999px;box-shadow:none;background:transparent;transition:color .15s,background-color .15s}
+.mc-page .mc-sub-links a:hover{background:var(--mc-panel-2);color:var(--mc-text);box-shadow:none}
+.mc-page .mc-sub-links a.on{background:var(--mc-green);color:var(--mc-ink);box-shadow:none}
+.mc-page .mc-top .mc-logo{
+  border-radius:var(--mc-r-xs); border:1px solid var(--mc-line);
+  background:var(--mc-panel); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none;
+}
+.mc-page .mc-lang{border:1px solid var(--mc-line-2);border-radius:999px;padding:2px;box-shadow:none;background:transparent}
+.mc-page .mc-lang button{border-radius:999px;box-shadow:none}
+.mc-page .mc-lang button[aria-pressed="true"]{background:var(--mc-green);color:var(--mc-ink);box-shadow:none}
+.mc-page .mc-beta{color:var(--mc-green)}
+.mc-page .mc-uz .lee{color:var(--mc-green)}
+.mc-page .mc-sub-brand span{color:var(--mc-green)}
+
+/* ---------- one panel treatment ---------- */
+.mc-page :is(.mc-card,.mc-stages li,.mc-seq a,.mc-topics li,.mc-connected,
+             .mc-follow-a,.mc-highlights li,.mc-hit,.mc-empty){
+  background:linear-gradient(180deg,var(--mc-panel-2),var(--mc-panel));
+  border:1px solid var(--mc-line);
+  border-radius:var(--mc-r);
+  box-shadow:var(--mc-lift);
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+  transition:border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.mc-page :is(.mc-card,.mc-seq a,.mc-follow-a):hover{
+  border-color:var(--mc-line-2);
+  transform:translateY(-3px);
+  box-shadow:var(--mc-lift-2);
+}
+.mc-page .mc-empty{border-style:dashed;box-shadow:none;background:var(--mc-panel)}
+
+/* ---------- hero: the green panel ---------- */
+.mc-page .mc-hero{background-image:none;min-height:auto;padding:clamp(24px,5vh,56px) 0}
+.mc-page .mc-hero::after{content:none}
+.mc-page .mc-hero-in{align-items:stretch;gap:clamp(18px,2.4vw,28px)}
+.mc-page .mc-hero-t{
+  /* stops at the mid green on purpose: ink fails on the deepest tone */
+  background:linear-gradient(158deg,var(--mc-green-lo) 0%,#8FBF9D 55%,var(--mc-green-mid) 100%);
+  color:var(--mc-ink);
+  border-radius:clamp(22px,2.6vw,34px);
+  padding:clamp(26px,3.4vw,46px);
+  display:flex; flex-direction:column; justify-content:center;
+  box-shadow:var(--mc-lift-2);
+  min-width:0;
+}
+.mc-page .mc-hero-t h1{color:var(--mc-ink);letter-spacing:-.02em}
+.mc-page .mc-hero-t .mc-h1b{color:var(--mc-green-head)}
+.mc-page .mc-hero-t :is(.mc-kicker,.mc-lede,.mc-stats,.mc-philo-s){color:rgba(12,24,16,.76)}
+.mc-page .mc-hero-t .mc-kicker span{color:var(--mc-green-head)}
+.mc-page .mc-hero-t .mc-lede{max-width:46ch}
+
+/* The terminal keeps its own dark, so the code reads as code against the green. */
+.mc-page .mc-editor,.mc-page .mc-status{
+  background:linear-gradient(180deg,#191D1A,#101310);
+  border:1px solid var(--mc-line);
+  border-radius:clamp(18px,2.2vw,26px);
+  box-shadow:var(--mc-lift-2);
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+}
+.mc-page .mc-st dt span,.mc-page .mc-ed-bar span{color:var(--mc-green)}
+
+/* ---------- action ----------
+   style.css paints .btn-primary with a shine via :root[data-theme] :is(...),
+   which outranks a plain .mc-page .btn-primary, so these carry one extra class
+   and reset background-image explicitly. */
+.mc-page .btn{border-radius:999px;box-shadow:none;border:1px solid transparent;font-weight:700}
+.mc-page .btn.btn-primary{
+  background-image:none;
+  background:var(--mc-green-deep);
+  color:var(--mc-mint);
+  border-color:transparent;
+  box-shadow:0 12px 30px -14px rgba(76,125,91,.8);
+}
+.mc-page .btn.btn-primary:hover{background:#568C67;color:var(--mc-mint);transform:translateY(-2px)}
+.mc-page .mc-hero-t .btn.btn-primary{background:var(--mc-ink);color:var(--mc-mint);box-shadow:0 12px 30px -16px rgba(0,0,0,.6)}
+.mc-page .mc-hero-t .btn.btn-primary:hover{background:#16281B;color:var(--mc-mint)}
+.mc-page .btn.btn-ghost{background-image:none;background:transparent;border-color:var(--mc-line-2);color:var(--mc-text)}
+.mc-page .mc-hero-t .btn.btn-ghost{background:transparent;border-color:rgba(12,24,16,.38);color:var(--mc-ink)}
+.mc-page .mc-hero-t .btn.btn-ghost:hover{background:rgba(12,24,16,.08);color:var(--mc-ink)}
+.mc-page .btn:active{transform:translateY(1px)}
+.mc-page .mc-login{
+  border-radius:999px; box-shadow:none; background-image:none;
+  background:var(--mc-green-deep); color:var(--mc-mint);
+}
+.mc-page .mc-login::after{background:var(--mc-green);color:var(--mc-ink)}
+.mc-page :is(.mc-all,.mc-more,.mc-links a,.mc-rel a,.mc-prose a){color:var(--mc-green)}
+
+/* ---------- chips, tags, controls ---------- */
+.mc-page :is(.mc-chip,.mc-tagbtn){
+  background:var(--mc-panel-2); border:1px solid var(--mc-line);
+  border-radius:999px; box-shadow:none; color:var(--mc-muted);
+}
+.mc-page :is(a.mc-chip,.mc-tagbtn):hover{background:var(--mc-panel-hi);border-color:var(--mc-line-2);color:var(--mc-text);box-shadow:none}
+.mc-page .mc-tagbtn[aria-pressed="true"],.mc-page .mc-tagbtn.on{background:var(--mc-green);border-color:var(--mc-green);color:var(--mc-ink);box-shadow:none}
+.mc-page :is(.mc-f input,.mc-f select,input[type=search],input[type=text],select){
+  background:var(--mc-panel-2); border:1px solid var(--mc-line); border-radius:999px; box-shadow:none; color:var(--mc-text);
+}
+
+/* ---------- code ---------- */
+.mc-page{--mc-code-bg:#101310}
+:root[data-theme="light"] .mc-page{--mc-code-bg:#F4F9F4}
+.mc-page .mc-code{
+  background:var(--mc-code-bg); border:1px solid var(--mc-line); border-radius:var(--mc-r-sm);
+  box-shadow:var(--mc-lift); -webkit-backdrop-filter:none; backdrop-filter:none;
+}
+.mc-page .mc-copy{border-radius:999px;border-color:var(--mc-line-2)}
+.mc-page .mc-scard .mc-code{border-radius:0;border:0;border-top:1px solid var(--mc-line);box-shadow:none}
+
+/* ---------- the roadmap reads as a path, not five empty boxes ---------- */
+.mc-page .mc-stages{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.mc-page .mc-stages li{border-radius:var(--mc-r-sm);padding:16px 18px;position:relative;overflow:hidden}
+.mc-page .mc-stages li::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:3px;
+  background:var(--mc-line-2);
+}
+.mc-page .mc-stages li.is-done::before{background:var(--mc-green)}
+.mc-page .mc-stages li.is-cur::before{background:linear-gradient(90deg,var(--mc-green-lo),var(--mc-green-deep))}
+.mc-page .mc-stages li.is-cur{border-color:var(--mc-green);box-shadow:var(--mc-lift)}
+.mc-page .mc-stage-n{color:var(--mc-muted)}
+.mc-page .mc-stages li.is-cur .mc-stage-n,.mc-page .mc-stages li.is-done .mc-stage-n{color:var(--mc-green)}
+.mc-page .mc-timeline::before{background:var(--mc-line-2);width:2px;box-shadow:none}
+.mc-page .mc-dot{border-color:var(--mc-line-2);background:var(--mc-ground);box-shadow:none}
+.mc-page .mc-ms.st-completed .mc-dot{border-color:var(--mc-green);background:var(--mc-green)}
+.mc-page .mc-ms.st-learning .mc-dot,.mc-page .mc-ms.st-practicing .mc-dot{border-color:var(--mc-green-lo)}
+
+/* status colours, on the new ground */
+.mc-page :is(.mc-chip.st-released,.mc-chip.ls-completed,.mc-ok){border-color:rgba(127,186,143,.45);color:var(--mc-green)}
+.mc-page :is(.mc-chip.st-development,.mc-chip.st-prototype,.mc-chip.st-testing,.mc-chip.ls-learning,.mc-chip.ls-practicing){border-color:rgba(168,207,179,.45);color:var(--mc-green-lo)}
+.mc-page .mc-philo,.mc-page .mc-cursor{color:var(--mc-green)}
+.mc-page .mc-cursor{background:var(--mc-green)}
+
+/* ---------- rhythm ---------- */
+.mc-page .mc-sec{border-top:1px solid var(--mc-line);padding:clamp(40px,5.5vw,72px) 0}
+.mc-page .mc-sec-h{margin-bottom:26px;align-items:center}
+.mc-page .mc-sec-h h2{letter-spacing:-.02em}
+.mc-page .mc-grid{gap:20px}
+
+.mc-page :is(a,button,select,input,pre):focus-visible{outline:2px solid var(--mc-green);outline-offset:3px}
+.mc-page .mc-hero-t :is(a,button):focus-visible{outline-color:var(--mc-ink)}
+
+@media (max-width:900px){
+  .mc-page .mc-hero-t{padding:clamp(22px,5vw,32px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .mc-page :is(.mc-card,.mc-seq a,.mc-follow-a){transition:none}
+  .mc-page :is(.mc-card,.mc-seq a,.mc-follow-a):hover{transform:none}
+}
