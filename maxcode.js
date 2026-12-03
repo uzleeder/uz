@@ -71,11 +71,7 @@
   var fmt = function (iso) { if (!iso) return ""; try { return new Intl.DateTimeFormat(lang === "uz" ? "uz-Latn-UZ" : "en-GB", { day: "numeric", month: "short", year: "numeric" }).format(new Date(iso)); } catch (e) { return String(iso).slice(0, 10); } };
   var isoDate = function (iso) { return iso ? '<time datetime="' + esc(String(iso).slice(0, 10)) + '">' + esc(fmt(iso)) + "</time>" : ""; };
 
-  /* ---------- header: menu, theme (same as the other pages) ---------- */
-  var navMenu = $("#navMenu"), menuBtn = $("#menuBtn");
-  function setMenu(o) { navMenu.classList.toggle("open", o); menuBtn.setAttribute("aria-expanded", o ? "true" : "false"); menuBtn.setAttribute("aria-label", o ? "Close menu" : "Open menu"); }
-  menuBtn.addEventListener("click", function () { setMenu(!navMenu.classList.contains("open")); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && navMenu.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+  /* ---------- header: theme switch, shadow on scroll ---------- */
   $("#themeToggle").addEventListener("click", function () { var th = root.getAttribute("data-theme") === "light" ? "dark" : "light"; root.setAttribute("data-theme", th); try { localStorage.setItem("uzleeder_theme", th); } catch (e) {} });
   var nav = $("#navbar"), onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); }; window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
