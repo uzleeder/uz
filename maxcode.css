@@ -314,3 +314,18 @@ body.mc-page{background:radial-gradient(900px 620px at 88% 0%,rgba(var(--accent-
 .mc-top .mc-sub-links{justify-content:safe center;gap:2px}
 .mc-top .mc-sub-links a{padding:7px 9px}
 @media (max-width:1240px){.mc-uz-w{display:none}}
+
+/* v19 — the full UzLeeder logo badge (same as on uzleeder.uz) in front of Max’s Code */
+.mc-top .container{max-width:1360px}
+.mc-top .mc-logo{flex:none;padding:7px 14px 7px 10px;border-radius:14px;border:1px solid var(--glass-line);background:var(--glass-sheen) var(--glass-bg);
+  -webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);box-shadow:inset 0 1px 0 var(--glass-hi),0 8px 24px rgba(0,0,0,.22);
+  color:var(--text);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s}
+:root[data-theme="light"] .mc-top .mc-logo{box-shadow:inset 0 1px 0 var(--glass-hi),0 0 0 1px rgba(28,34,51,.07),0 8px 22px rgba(28,34,51,.10)}
+.mc-top .mc-logo:hover{transform:translateY(-1px);text-decoration:none}
+.mc-top .mc-logo:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mc-top .mc-sub-in{min-height:72px}
+.mc-top .mc-brandrow{gap:12px}
+@media (max-width:1240px){.mc-top .mc-logo .logo-text{display:none}.mc-top .mc-logo{padding:7px 9px}}
+@media (max-width:640px){.mc-top .mc-sub-in{min-height:0}.mc-top .mc-logo{padding:5px 7px;border-radius:12px}.mc-top .mc-logo .logo-mark{width:24px;height:22px}.mc-top .mc-brandrow{gap:7px}}
+@media (prefers-reduced-motion:reduce){.mc-top .mc-logo{transition:none}.mc-top .mc-logo:hover{transform:none}}
+@media (max-width:640px){.mc-top .mc-brand-sep{display:none}.mc-top .mc-brandrow{gap:9px}.mc-top .mc-sub-in{gap:8px}}
