@@ -1,0 +1,79 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/app",
+      "destination": "/maxcode-app.html"
+    },
+    {
+      "source": "/app/",
+      "destination": "/maxcode-app.html"
+    },
+    {
+      "source": "/",
+      "destination": "/api/content?mcpage="
+    },
+    {
+      "source": "/:sec(journal|videos|projects|roadmap|snippets|topics|about)",
+      "destination": "/api/content?mcpage=:sec"
+    },
+    {
+      "source": "/:sec(journal|videos|projects|roadmap|snippets|topics|about)/:path*",
+      "destination": "/api/content?mcpage=:sec/:path*"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/content?mcsitemap=1"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/maxcode",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/maxcode/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/maxcode-app.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 30
+    }
+  }
+}

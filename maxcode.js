@@ -80,7 +80,7 @@
   var nav = $("#navbar"), onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); }; window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   /* ---------- route ---------- */
-  var parts = location.pathname.replace(/^\/maxcode\/?/, "").replace(/\/+$/, "").split("/").filter(Boolean);
+  var parts = location.pathname.replace(/^\/+/, "").replace(/\/+$/, "").split("/").filter(Boolean);
   var sec = parts[0] || "", slug = parts[1] ? decodeURIComponent(parts[1]) : "";
   var pv = /^(journal|project|snippet|video):([a-z0-9_-]{4,40})$/i.exec(new URLSearchParams(location.search).get("preview") || "");
   $$("#mcSub a").forEach(function (a) { if (a.dataset.sec === sec) { a.classList.add("on"); a.setAttribute("aria-current", "page"); } });
@@ -102,12 +102,12 @@
 
   /* ---------- small builders ---------- */
   var SECOF = { journal: "journal", project: "projects", snippet: "snippets", video: "videos" };
-  var href = function (k, s) { return "/maxcode/" + (SECOF[k] || k) + "/" + encodeURIComponent(s); };
+  var href = function (k, s) { return "/" + (SECOF[k] || k) + "/" + encodeURIComponent(s); };
   var chip = function (s, cls) { return '<span class="mc-chip' + (cls ? " " + cls : "") + '">' + esc(s) + "</span>"; };
   var head = function (kicker, title, lede) { return '<header class="mc-head"><p class="mc-kicker"><span aria-hidden="true">&gt;_</span> ' + esc(kicker) + "</p><h1>" + esc(title) + "</h1>" + (lede ? '<p class="mc-lede">' + esc(lede) + "</p>" : "") + "</header>"; };
   var empty = function (msg) { return '<div class="mc-empty"><span aria-hidden="true">$</span> ' + esc(msg) + '<span class="mc-cursor" aria-hidden="true"></span></div>'; };
   var secHead = function (title, link) { return '<div class="mc-sec-h"><h2>' + esc(title) + "</h2>" + (link ? '<a class="mc-all" href="' + link + '">' + esc(t("all")) + ' <span aria-hidden="true">→</span></a>' : "") + "</div>"; };
-  var tagChips = function (tags) { return (tags || []).length ? '<p class="mc-tags">' + tags.map(function (g) { return '<a class="mc-chip" href="/maxcode/topics/' + encodeURIComponent(g) + '">#' + esc(g) + "</a>"; }).join("") + "</p>" : ""; };
+  var tagChips = function (tags) { return (tags || []).length ? '<p class="mc-tags">' + tags.map(function (g) { return '<a class="mc-chip" href="/topics/' + encodeURIComponent(g) + '">#' + esc(g) + "</a>"; }).join("") + "</p>" : ""; };
   function journalCard(j) {
     return '<article class="mc-card mc-jcard">' + (j.coverImage ? '<img class="mc-cover" src="' + esc(j.coverImage) + '" alt="" loading="lazy" decoding="async"/>' : "") +
       '<div class="mc-card-b"><p class="mc-meta">' + isoDate(j.publishedAt) + (j.category ? " · " + esc(j.category) : "") + " · " + (j.readingTime || 1) + " " + esc(t("min")) + (j.video ? " · ▶ " + esc(t("video")) : "") + "</p>" +
@@ -148,7 +148,7 @@
   }
   function relLinks(k, rows) {
     return rows.map(function (x) {
-      return k === "milestone" ? '<a href="/maxcode/roadmap#m-' + esc(x.id) + '">' + esc(tx(x.title)) + "</a>" : '<a href="' + href(k, x.slug) + '">' + esc(tx(x.title)) + "</a>" + (k === "project" && x.stage ? " " + chip(lab(STAGE, x.stage), "st-" + x.stage) : "");
+      return k === "milestone" ? '<a href="/roadmap#m-' + esc(x.id) + '">' + esc(tx(x.title)) + "</a>" : '<a href="' + href(k, x.slug) + '">' + esc(tx(x.title)) + "</a>" + (k === "project" && x.stage ? " " + chip(lab(STAGE, x.stage), "st-" + x.stage) : "");
     }).join(" · ");
   }
   // "Connected" block for detail pages: video → lesson → code → project → roadmap
@@ -210,7 +210,7 @@
     var done = d.milestones.filter(function (m) { return m.learningStatus === "completed"; }).sort(function (a, b) { return String(b.completionDate || "").localeCompare(String(a.completionDate || "")); }).slice(0, 2);
     var row = function (k, v) { return '<div class="mc-st-row"><dt><span aria-hidden="true">$</span> ' + esc(t(k)) + "</dt><dd>" + (v || '<span class="mc-muted">' + esc(t("stNone")) + "</span>") + "</dd></div>"; };
     return '<div class="mc-editor mc-status" role="group" aria-label="' + esc(t("status")) + '"><div class="mc-ed-bar"><i></i><i></i><i></i><span>status.log</span></div><dl class="mc-st">' +
-      row("stNow", now ? '<a href="/maxcode/roadmap#m-' + esc(now.id) + '">' + esc(tx(now.title)) + "</a> " + chip(lab(LEARN, now.learningStatus), "ls-" + now.learningStatus) : "") +
+      row("stNow", now ? '<a href="/roadmap#m-' + esc(now.id) + '">' + esc(tx(now.title)) + "</a> " + chip(lab(LEARN, now.learningStatus), "ls-" + now.learningStatus) : "") +
       row("stLatest", latest ? '<a href="' + href("journal", latest.slug) + '">' + esc(tx(latest.title)) + "</a> " + isoDate(latest.publishedAt) : "") +
       row("stActive", active.length ? active.slice(0, 3).map(function (p) { return '<a href="' + href("project", p.slug) + '">' + esc(tx(p.title)) + "</a>"; }).join(" · ") + (active.length > 3 ? " +" + (active.length - 3) : "") : "") +
       row("stRecent", done.length ? done.map(function (m) { return esc(tx(m.title)) + (m.completionDate ? " " + isoDate(m.completionDate) : ""); }).join(" · ") : "") +
@@ -221,18 +221,18 @@
     var s = d.settings || {}, st = d.stats || {};
     var html = '<section class="mc-hero"><div class="container mc-hero-in"><div class="mc-hero-t"><p class="mc-kicker"><span aria-hidden="true">&gt;_</span> ' + esc(t("eyebrow")) + "</p>" +
       '<h1><span>' + esc(t("h1a")) + '</span> <span class="mc-h1b">' + esc(t("h1b")) + '</span></h1><p class="mc-lede">' + esc(tx(s.description) || t("desc")) + "</p>" +
-      '<div class="mc-ctas"><a class="btn btn-primary" href="/maxcode/journal">' + esc(t("explore")) + '</a><a class="btn btn-ghost" href="/maxcode/projects">' + esc(t("viewProjects")) + "</a>" +
+      '<div class="mc-ctas"><a class="btn btn-primary" href="/journal">' + esc(t("explore")) + '</a><a class="btn btn-ghost" href="/projects">' + esc(t("viewProjects")) + "</a>" +
       (s.telegramChannel ? '<a class="btn btn-ghost" href="' + esc(s.telegramChannel) + '" target="_blank" rel="noopener noreferrer">' + esc(t("telegram")) + " ↗</a>" : "") + "</div>" +
       (st.posts || st.videos ? '<p class="mc-stats">' + esc(countLine(st)) + "</p>" : "") + '<p class="mc-philo-s">' + esc(t("philosophy")) + "</p>" +
       "</div>" + statusPanel(d) + "</div></section>";
     html += '<div class="container mc-home">';
     if ((s.highlights || []).length) html += '<ul class="mc-highlights">' + s.highlights.map(function (h) { return '<li lang="' + txLang(h) + '">' + esc(tx(h)) + "</li>"; }).join("") + "</ul>";
-    html += '<section class="mc-sec">' + secHead(t("latest"), d.journal.length ? "/maxcode/journal" : "") + (d.journal.length ? '<div class="mc-grid">' + d.journal.slice(0, 3).map(journalCard).join("") + "</div>" : empty(t("noPosts"))) + "</section>";
-    if (d.videos.length) html += '<section class="mc-sec">' + secHead(t("latestVideos"), "/maxcode/videos") + '<div class="mc-grid">' + d.videos.slice(0, 3).map(videoCard).join("") + "</div></section>";
-    html += '<section class="mc-sec">' + secHead(t("journey"), "/maxcode/roadmap") + roadmapSummary(d) + "</section>";
+    html += '<section class="mc-sec">' + secHead(t("latest"), d.journal.length ? "/journal" : "") + (d.journal.length ? '<div class="mc-grid">' + d.journal.slice(0, 3).map(journalCard).join("") + "</div>" : empty(t("noPosts"))) + "</section>";
+    if (d.videos.length) html += '<section class="mc-sec">' + secHead(t("latestVideos"), "/videos") + '<div class="mc-grid">' + d.videos.slice(0, 3).map(videoCard).join("") + "</div></section>";
+    html += '<section class="mc-sec">' + secHead(t("journey"), "/roadmap") + roadmapSummary(d) + "</section>";
     var feat = d.projects.filter(function (p) { return p.featured; }); feat = (feat.length ? feat : d.projects).slice(0, 3);
-    html += '<section class="mc-sec">' + secHead(t("building"), d.projects.length ? "/maxcode/projects" : "") + (feat.length ? '<div class="mc-grid">' + feat.map(projectCard).join("") + "</div>" : empty(t("noProjects"))) + "</section>";
-    html += '<section class="mc-sec">' + secHead(t("recentSnippets"), d.snippets.length ? "/maxcode/snippets" : "") + (d.snippets.length ? '<div class="mc-grid mc-grid-2">' + d.snippets.slice(0, 2).map(function (x) { return snippetCard(x); }).join("") + "</div>" : empty(t("noSnippets"))) + "</section>";
+    html += '<section class="mc-sec">' + secHead(t("building"), d.projects.length ? "/projects" : "") + (feat.length ? '<div class="mc-grid">' + feat.map(projectCard).join("") + "</div>" : empty(t("noProjects"))) + "</section>";
+    html += '<section class="mc-sec">' + secHead(t("recentSnippets"), d.snippets.length ? "/snippets" : "") + (d.snippets.length ? '<div class="mc-grid mc-grid-2">' + d.snippets.slice(0, 2).map(function (x) { return snippetCard(x); }).join("") + "</div>" : empty(t("noSnippets"))) + "</section>";
     var links = followLinks(s);
     if (links.length) html += '<section class="mc-sec">' + secHead(t("follow")) + '<p class="mc-follow">' + links.map(function (l) { return '<a class="mc-follow-a" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + " ↗</a>"; }).join("") + "</p></section>";
     view.innerHTML = html + "</div>";
@@ -308,7 +308,7 @@
     if (slug) {
       var tag = slug.toLowerCase(), hits = rows.filter(function (x) { return x.tags.indexOf(tag) >= 0; });
       setTitle("#" + tag);
-      view.innerHTML = '<div class="container mc-article"><p class="mc-back"><a href="/maxcode/topics">← ' + esc(t("topics")) + "</a></p>" + head(t("topics"), "#" + tag) +
+      view.innerHTML = '<div class="container mc-article"><p class="mc-back"><a href="/topics">← ' + esc(t("topics")) + "</a></p>" + head(t("topics"), "#" + tag) +
         (hits.length ? '<ul class="mc-hits">' + hits.map(rowCard).join("") + "</ul>" : empty(t("nothing"))) + "</div>";
       return;
     }
@@ -318,7 +318,7 @@
       (rows.length ? '<div class="mc-filters" role="search"><label class="mc-f mc-f-q"><span class="pp-vh">' + esc(t("search")) + '</span><input id="mcQ" type="search" placeholder="' + esc(t("searchAll")) + '…" autocomplete="off"/></label>' +
         '<label class="mc-f"><span class="pp-vh">' + esc(t("allTypes")) + '</span><select id="mcType"><option value="">' + esc(t("allTypes")) + "</option>" + ["journal", "video", "snippet", "project"].filter(function (k) { return rows.some(function (x) { return x.k === k; }); }).map(function (k) { return '<option value="' + k + '">' + esc(t("kind_" + k)) + "</option>"; }).join("") + "</select></label>" +
         sel("mcLang", t("allLangs"), uniq(rows.map(function (x) { return x.lang; })), function (l) { return M.LABEL[M.langOf(l)] || l; }) + sel("mcLevel", t("allLevels"), uniq(rows.map(function (x) { return x.level; })), function (l) { return lab(LEVEL, l); }) + "</div>" +
-        (tags.length ? '<div class="mc-tagcloud">' + tags.map(function (g) { return '<a class="mc-chip" href="/maxcode/topics/' + encodeURIComponent(g) + '">#' + esc(g) + " <small>" + counts[g] + "</small></a>"; }).join("") + "</div>" : '<p class="mc-note">' + esc(t("noTopics")) + "</p>") +
+        (tags.length ? '<div class="mc-tagcloud">' + tags.map(function (g) { return '<a class="mc-chip" href="/topics/' + encodeURIComponent(g) + '">#' + esc(g) + " <small>" + counts[g] + "</small></a>"; }).join("") + "</div>" : '<p class="mc-note">' + esc(t("noTopics")) + "</p>") +
         '<p class="mc-count" id="mcCount" aria-live="polite"></p><ul class="mc-hits" id="mcList"></ul>' : empty(t("noTopics"))) + "</div>";
     if (!rows.length) return;
     var f = { q: "", type: "", lang: "", level: "" }, list = $("#mcList"), count = $("#mcCount");
@@ -347,7 +347,7 @@
       (j.coverImage ? '<img class="mc-post-cover" src="' + esc(j.coverImage) + '" alt="" decoding="async"/>' : "") + (j.video ? videoEmbed(j.video, tx(j.title)) : hasVideoRel ? '<p class="mc-rel"><b>▶ ' + esc(t("watch")) + ":</b> " + relLinks("video", rel.video) + "</p>" : "") +
       prose(j.content) + tagChips(j.tags) + connectedBlock(rel) +
       (j.updatedAt && j.publishedAt && j.updatedAt.slice(0, 10) !== j.publishedAt.slice(0, 10) ? '<p class="mc-meta">' + esc(t("updated")) + " " + isoDate(j.updatedAt) + "</p>" : "") +
-      '<div id="mcMore"></div></article>', "/maxcode/journal", t("journal"));
+      '<div id="mcMore"></div></article>', "/journal", t("journal"));
     if (!pv) moreFor("journal", j);
   };
   V.videoItem = function (v) {
@@ -357,7 +357,7 @@
       (v.learningStage ? " · " + esc(lab(LEVEL, v.learningStage)) : "") + (v.duration ? " · " + esc(v.duration) : "") + "</p>" +
       '<h1 lang="' + txLang(v.title) + '">' + esc(tx(v.title)) + "</h1></header>" + videoEmbed(v.url, tx(v.title)) +
       '<p class="mc-links"><a class="btn btn-ghost" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t("watchYt")) + " ↗</a>" + '<span id="mcSubBtn"></span></p>' +
-      (desc ? '<div class="mc-ytdesc" lang="' + txLang(v.description) + '">' + esc(desc) + "</div>" : "") + tagChips(v.tags) + connectedBlock(v.related) + '<div id="mcMore"></div></article>', "/maxcode/videos", t("videos"));
+      (desc ? '<div class="mc-ytdesc" lang="' + txLang(v.description) + '">' + esc(desc) + "</div>" : "") + tagChips(v.tags) + connectedBlock(v.related) + '<div id="mcMore"></div></article>', "/videos", t("videos"));
     index().then(function (d) { var s = d.settings || {}, b = $("#mcSubBtn"); if (b && s.youtubeChannelUrl) b.innerHTML = '<a class="btn btn-ghost" href="' + esc(s.youtubeChannelUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t("subscribe")) + " ↗</a>"; }).catch(function () {});
     if (!pv) moreFor("video", v);
   };
@@ -370,7 +370,7 @@
       '<p class="mc-links">' + (p.githubUrl ? '<a class="btn btn-ghost" href="' + esc(p.githubUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t("github")) + " ↗</a>" : "") + (p.demoUrl ? '<a class="btn btn-primary" href="' + esc(p.demoUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t("demo")) + " ↗</a>" : "") + "</p></header>" +
       (p.thumbnail ? '<img class="mc-post-cover" src="' + esc(p.thumbnail) + '" alt="" decoding="async"/>' : "") +
       ((p.technologyStack || []).length ? '<p class="mc-tags"><b>' + esc(t("stack")) + ":</b> " + p.technologyStack.map(function (s) { return chip(s); }).join("") + "</p>" : "") +
-      prose(p.content) + (gal ? '<div class="mc-gallery">' + gal + "</div>" : "") + (tl ? "<h2>" + esc(t("timeline")) + '</h2><ol class="mc-timeline">' + tl + "</ol>" : "") + connectedBlock(p.related) + "</article>", "/maxcode/projects", t("projects"));
+      prose(p.content) + (gal ? '<div class="mc-gallery">' + gal + "</div>" : "") + (tl ? "<h2>" + esc(t("timeline")) + '</h2><ol class="mc-timeline">' + tl + "</ol>" : "") + connectedBlock(p.related) + "</article>", "/projects", t("projects"));
   };
   V.snippetItem = function (s) {
     setTitle(tx(s.title));
@@ -378,7 +378,7 @@
       (s.tested ? " " + chip("✓ " + t("tested") + (s.testedNote ? " — " + s.testedNote : ""), "mc-ok") : "") + "</p>" +
       '<h1 lang="' + txLang(s.title) + '">' + esc(tx(s.title)) + "</h1></header>" + M.codeBlock(s.code, s.language) +
       (s.repoUrl ? '<p class="mc-links"><a class="btn btn-ghost" href="' + esc(s.repoUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t("repo")) + " ↗</a></p>" : "") +
-      (tx(s.explanation) ? "<h2>" + esc(t("explanation")) + "</h2>" + prose(s.explanation) : "") + tagChips(s.tags) + connectedBlock(s.related) + "</article>", "/maxcode/snippets", t("snippets"));
+      (tx(s.explanation) ? "<h2>" + esc(t("explanation")) + "</h2>" + prose(s.explanation) : "") + tagChips(s.tags) + connectedBlock(s.related) + "</article>", "/snippets", t("snippets"));
   };
   // "More on this topic" (shared tags or category, not already connected) and previous / next journal entry
   function moreFor(kind, r) {
@@ -398,7 +398,7 @@
       box.innerHTML = html;
     }).catch(function () {});
   }
-  function notFound() { setTitle("Not found"); view.innerHTML = '<div class="container">' + head("404", t("notFound")) + '<p><a class="btn btn-ghost" href="/maxcode">← Max’s Code</a></p></div>'; }
+  function notFound() { setTitle("Not found"); view.innerHTML = '<div class="container">' + head("404", t("notFound")) + '<p><a class="btn btn-ghost" href="/">← Max’s Code</a></p></div>'; }
 
   /* ---------- filters (search + selects + tag chips), all client-side over the published list ---------- */
   function uniq(a) { return a.filter(Boolean).filter(function (x, i, s) { return s.indexOf(x) === i; }).sort(); }

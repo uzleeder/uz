@@ -1,23 +1,22 @@
 # MAX'S CODE
 
-**From Learning to Engineering** — the coding & learning journey of [UzLeeder](https://uzleeder.uz).
+**From Learning to Engineering** — the coding & learning journey of [UzLeeder](https://uzleeder.uz), live at **[code.uzleeder.uz](https://code.uzleeder.uz)**.
 
-- Public page: **[uzleeder.uz/maxcode](https://uzleeder.uz/maxcode)** — coding journal, learning roadmap, projects, code snippets, videos and topics (EN / UZ, Uzbek in the 2026 Latin alphabet).
-- Learning app: **[uzleeder.uz/maxcode/app](https://uzleeder.uz/maxcode/app)** — courses, lessons, a real Python lab in the browser (Pyodide), journals, vocabulary, assessments, progress analytics and a student profile. Beta/Demo: try it with login `demo` · password `demo2026` (read-only).
+- **[code.uzleeder.uz](https://code.uzleeder.uz)** — coding journal, learning roadmap, projects, code snippets, videos and topics (EN / UZ, Uzbek in the 2026 Latin alphabet).
+- **[code.uzleeder.uz/app](https://code.uzleeder.uz/app)** — the learning app: courses, lessons, a real Python lab in the browser (Pyodide), journals, vocabulary, assessments, progress analytics and a student profile. Beta/Demo: login `demo` · password `demo2026` (read-only).
 
-These are the Max's Code files from the UzLeeder website, in the same folders as on the site:
+Deployed on Vercel (project `maxcode`) from the `main` branch. It shares its data with uzleeder.uz (same Supabase storage), so the Max's Code content is managed in the UzLeeder Control Center (uzleeder.uz/admin → Max's Code).
 
 | Path | What it is |
 |---|---|
-| `maxcode.html`, `maxcode.js`, `maxcode.css`, `maxcode-md.js` | The public Max's Code page |
-| `maxcode-app.html`, `maxcode-app.js`, `maxcode-app-views.js`, `maxcode-app-uz.js`, `maxcode-app.css` | The learning app (EN/UZ, neo + glass design) |
-| `maxcode-py-worker.js` | The Python lab (Pyodide in a Web Worker) |
-| `maxcode-admin.js` | Max's Code section of the UzLeeder Control Center |
-| `api/_lib/maxcode.js`, `api/_lib/maxcode-page.js` | Public journal data and page meta (server) |
-| `api/_lib/learn.js`, `api/_lib/learn-seed.js`, `api/_lib/students.js` | Learning data, the starter curriculum and student / demo sign-in (server) |
-| `server/test-learn.cjs`, `server/test-maxcode.cjs` | Tests |
-| `MAXS-CODE-APP.md` | Notes on the learning app |
+| `maxcode.html`, `maxcode.js`, `maxcode.css`, `maxcode-md.js` | Public pages (`/`, `/journal`, `/videos`, `/projects`, `/roadmap`, `/snippets`, `/topics`, `/about`) |
+| `maxcode-app.html`, `maxcode-app*.js`, `maxcode-app.css`, `maxcode-py-worker.js` | The learning app (`/app`) |
+| `api/content.js` | Pages with title / share preview, journal data, sign-in config, `/sitemap.xml` |
+| `api/login.js`, `api/workspace.js` | Sign-in (admin, Telegram, email code, demo) and the learning-app data |
+| `api/_lib/` | Storage (Supabase), sign-in, learning data, the starter curriculum, journal data |
+| `style.css`, `partner.css`, `uz-latin.js`, icons | Shared UzLeeder design and the Uzbek 2026 alphabet |
+| `server/test-learn.cjs` | Tests — `npm test` |
 
-They run inside the UzLeeder site (its API, storage and sign-in), so this repository is a copy of the Max's Code part, not a standalone app. Server keys are read from environment variables and are not in this repository.
+Server keys come from Vercel environment variables (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `ADMIN_SECRET`, `ADMIN_PASSWORD`, `TELEGRAM_LOGIN_BOT`, `TELEGRAM_LOGIN_BOT_TOKEN`); none are in this repository.
 
 © 2026 UzLeeder · Tashkent

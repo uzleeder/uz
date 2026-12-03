@@ -494,7 +494,7 @@
   }
   MX.logout = logout;
   /* students: email + one-time code (Supabase Auth). Step 1 sends the code, step 2 checks it.
-     The link in the same email also works: it comes back to /maxcode/app and signs in there. */
+     The link in the same email also works: it comes back to /app and signs in there. */
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function emailStep(sentTo) {
     var box = $("#emailStep"), err = function (t) { $("#oerr").textContent = t || ""; };
@@ -508,7 +508,7 @@
         b.disabled = true;
         supa().then(function (c) {
           if (!c) throw new Error("Sign-in is not configured on this server.");
-          return c.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + "/maxcode/app" } });
+          return c.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + "/app" } });
         }).then(function (r) {
           if (r.error) throw r.error;
           sessionStorage.setItem("mxc_otp_email", email); sessionStorage.setItem("mxc_otp_at", String(Date.now()));
@@ -525,7 +525,7 @@
     $("#otherEmail").onclick = function () { sessionStorage.removeItem("mxc_otp_email"); err(""); emailStep(""); };
     var rs = $("#resend"), wait = function () { var left = 60 - Math.floor((Date.now() - (+sessionStorage.getItem("mxc_otp_at") || 0)) / 1000); rs.disabled = left > 0; rs.textContent = left > 0 ? "Send again in " + left + "s" : "Send again"; if (left > 0 && document.body.contains(rs)) setTimeout(wait, 1000); };
     wait();
-    rs.onclick = function () { rs.disabled = true; err(""); supa().then(function (c) { return c.auth.signInWithOtp({ email: sentTo, options: { shouldCreateUser: true, emailRedirectTo: location.origin + "/maxcode/app" } }); })
+    rs.onclick = function () { rs.disabled = true; err(""); supa().then(function (c) { return c.auth.signInWithOtp({ email: sentTo, options: { shouldCreateUser: true, emailRedirectTo: location.origin + "/app" } }); })
       .then(function (r) { if (r.error) throw r.error; sessionStorage.setItem("mxc_otp_at", String(Date.now())); MX.toast("A new code is on its way.", "ok"); wait(); }).catch(function (e2) { err(friendly(e2)); rs.disabled = false; }); };
     $("#checkCode").onsubmit = function (e) {
       e.preventDefault(); err(""); var code = $("#otp").value.replace(/\D/g, ""), b = $("button", e.target);
@@ -602,13 +602,13 @@
       e.preventDefault(); var b = $("button", e.target); b.disabled = true;
       fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: $("#pw").value }) })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.token) throw new Error(j.error || "Wrong password."); return j; }); })
-        .then(function (j) { sessionStorage.setItem("uz_admin_token", j.token); sessionStorage.setItem("uz_admin_exp", String(j.exp || Date.now() + 12 * 3600e3)); location.href = "/admin#/maxcode"; })
+        .then(function (j) { sessionStorage.setItem("uz_admin_token", j.token); sessionStorage.setItem("uz_admin_exp", String(j.exp || Date.now() + 12 * 3600e3)); location.href = "https://uzleeder.uz/admin#/maxcode"; })
         .catch(function (err) { $("#lerr").textContent = err.message; b.disabled = false; });
     };
   }
   // UzLeeder mark (accent + inner stroke from the site palette) with the Max's Code terminal wordmark
   function brand() { return BRAND.replace("@@BY", L("by UzLeeder")); }
-  var BRAND = '<a class="brand" href="/maxcode" title="Max’s Code — From Learning to Engineering" style="color:inherit;text-decoration:none"><span class="brand-mark"><svg class="logo-mark" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 41 24 5l20 36" style="fill:none;stroke:var(--accent);stroke-width:7;stroke-miterlimit:10"/><path d="M14 41 24 23l10 18" style="fill:none;stroke:var(--mark-inner);stroke-width:5.5;stroke-miterlimit:10"/></svg></span>' +
+  var BRAND = '<a class="brand" href="/" title="Max’s Code — From Learning to Engineering" style="color:inherit;text-decoration:none"><span class="brand-mark"><svg class="logo-mark" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 41 24 5l20 36" style="fill:none;stroke:var(--accent);stroke-width:7;stroke-miterlimit:10"/><path d="M14 41 24 23l10 18" style="fill:none;stroke:var(--mark-inner);stroke-width:5.5;stroke-miterlimit:10"/></svg></span>' +
     '<div class="brand-t"><b><span class="term">&gt;_</span> Max’s Code</b><span class="brand-sub"><span class="beta">Beta/Demo</span><small>@@BY</small></span></div></a>';
   function renderShell() {
     var sec = SECTION_OF[S.route.name] || S.route.name, collapsed = localStorage.getItem("mxc_nav") === "1";

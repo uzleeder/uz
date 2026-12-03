@@ -6,13 +6,13 @@
 //                                                       Open Graph, Twitter and JSON-LD (public routes /maxcode/…)
 //   GET /api/content?mcsitemap=1                      → sitemap of the published Max’s Code pages
 //   GET /api/content?mcsync=1  + Authorization: Bearer CRON_SECRET → daily YouTube sync (Vercel Cron; refused without the secret)
-// Canonical addresses are always https://uzleeder.uz/maxcode/… — code.uzleeder.uz only redirects here.
+// Canonical addresses are https://code.uzleeder.uz/… (uzleeder.uz/maxcode redirects here).
 const mc = require("./maxcode");
 const { json } = require("./http");
 const { requireAuth } = require("./auth");
 const store = require("./store");
 
-const BASE = "https://uzleeder.uz/maxcode";
+const BASE = "https://code.uzleeder.uz";
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const txt = o => (o && typeof o === "object") ? (o.en || o.uz || "") : String(o || "");
 const origin = req => {

@@ -1,0 +1,16 @@
+{
+  "name": "maxscode",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MAX'S CODE — From Learning to Engineering (code.uzleeder.uz)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node server/test-learn.cjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.8.0",
+    "@netlify/blobs": "^11.1.4"
+  }
+}
