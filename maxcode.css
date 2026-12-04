@@ -517,3 +517,17 @@ body.mc-page{background:var(--mc-ground);color:var(--mc-text)}
   --mono:'Fira Code',ui-monospace,'Cascadia Mono','Consolas',monospace;
 }
 .mc-page :is(.mc-logo,.mc-uz){--display:'Outfit','Manrope',system-ui,sans-serif}
+
+/* ---------- PLACEHOLDER Max's Code mark ----------
+   Drawn from the logo architecture guide, because no vector original exists:
+   the file supplied was a VTracer auto-trace of the whole guide poster (1195
+   x 896, 2679 paths, trace-artefact colours), and the emblem cannot be cut
+   out of it. This is a stand-in so the header reads as Max's Code rather than
+   a terminal prompt. Replace the two paths in maxcode.html with the real
+   export when it exists; the colours below need no change, since the mark
+   takes them from the palette. */
+.mc-page .mc-mark{width:26px;height:24px;flex:none}
+.mc-page .mc-mark .m{stroke:var(--mc-mark-ink)}
+.mc-page .mc-mark .c{stroke:var(--mc-mark-accent)}
+:root[data-theme="light"] .mc-page{--mc-mark-ink:#34451B;--mc-mark-accent:#56742B}
+:root:not([data-theme="light"]) .mc-page{--mc-mark-ink:#A8C85A;--mc-mark-accent:#DCE9B1}
