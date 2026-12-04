@@ -18,6 +18,7 @@
   try { var sl = localStorage.getItem(LKEY); lang = sl === "uz" || sl === "en" ? sl : /^uz/i.test(navigator.language || "") ? "uz" : "en"; } catch (e) {}
   var ICON = function (id) { return '<svg aria-hidden="true"><use href="#i-' + id + '"/></svg>'; };
   var MARK = '<svg class="mc-mark" aria-hidden="true" focusable="false"><use href="#mc-mark"/></svg>';
+  var AUTHOR_NAME = "Mehriddin Muhammad Al-Akbar (Max)";
 
   /* ---------- interface text (content itself is written in the Control Center, uz/en) ---------- */
   var T = {
@@ -36,7 +37,7 @@
       secVideos: "Latest Videos", secVideosP: "Lessons and build sessions from the Max’s Code channel.",
       secRoadmap: "Roadmap", secRoadmapP: "Where I am on the long road — and what comes next.",
       finalH: "Every Engineer Starts Somewhere.", finalP: "Document the process. Understand the fundamentals. Build something meaningful.",
-      all: "See all", open: "Open", read: "Read", min: "min read", by: "Max", byRole: "Developer · Founder of UzLeeder",
+      all: "See all", open: "Open", read: "Read", min: "min read", byRole: "Developer · Founder of UzLeeder",
       done: "Completed", now: "In progress", practicing: "Practicing", plan: "Planned", notStarted: "Not started", hold: "On hold",
       noPosts: "No journal entries are published yet. The first one is being written.", noProjects: "No projects are published yet.", noSnippets: "No snippets are published yet.",
       noVideos: "No videos are published yet. They will appear here as lessons are recorded.", noTopics: "No topics yet — they appear as tagged entries are published.",
@@ -87,7 +88,7 @@
       secVideos: "So‘nggi videolar", secVideosP: "Max’s Code kanalidagi darslar va qurilish seanslari.",
       secRoadmap: "Yo‘l xaritasi", secRoadmapP: "Uzoq yo‘lda qayerdaman — va keyin nima.",
       finalH: "Har bir muhandis biror joydan boshlaydi.", finalP: "Jarayonni hujjatlashtir. Asoslarni tushun. Mazmunli narsa qur.",
-      all: "Hammasi", open: "Ochish", read: "O‘qish", min: "daq o‘qish", by: "Max", byRole: "Dasturchi · UzLeeder asoschisi",
+      all: "Hammasi", open: "Ochish", read: "O‘qish", min: "daq o‘qish", byRole: "Dasturchi · UzLeeder asoschisi",
       done: "Tugatilgan", now: "Jarayonda", practicing: "Mashq qilinmoqda", plan: "Rejada", notStarted: "Boshlanmagan", hold: "To‘xtatilgan",
       noPosts: "Hozircha jurnal yozuvi chop etilmagan. Birinchisi yozilmoqda.", noProjects: "Hozircha loyiha chop etilmagan.", noSnippets: "Hozircha snippet chop etilmagan.",
       noVideos: "Hozircha video chop etilmagan. Darslar yozib olingani sari shu yerda paydo bo‘ladi.", noTopics: "Hali mavzu yo‘q — teglangan yozuvlar chop etilganda paydo bo‘ladi.",
@@ -459,7 +460,7 @@
       '<p class="mc-back"><a href="/journal">← ' + esc(t("journal")) + "</a></p>" +
       '<header class="mc-post-h">' + (j.category ? '<p class="mc-kicker">' + esc(j.category) + "</p>" : "") + '<h1 lang="' + txLang(j.title) + '">' + esc(title) + "</h1>" +
       (tx(j.summary) ? '<p class="mc-lede" lang="' + txLang(j.summary) + '">' + esc(tx(j.summary)) + "</p>" : "") +
-      '<div class="mc-byline"><span class="mc-avatar">' + MARK + "</span><div><b>" + esc(t("by")) + "</b><small>" + esc(t("byRole")) + "</small></div>" + shareBar(title) + "</div>" + meta + "</header>" +
+      '<div class="mc-byline"><span class="mc-avatar">' + MARK + "</span><div><b>" + esc(AUTHOR_NAME) + "</b><small>" + esc(t("byRole")) + "</small></div>" + shareBar(title) + "</div>" + meta + "</header>" +
       (j.coverImage ? '<img class="mc-post-cover" src="' + esc(j.coverImage) + '" alt="" decoding="async"/>' : "") +
       (j.video ? videoEmbed(j.video, title) : "") + tocNav(P.toc, true) + P.html +
       '<footer class="mc-post-foot">' + tagLinks(j.tags) + connectedBlock(rel) +
@@ -726,7 +727,7 @@
     view.innerHTML = '<div class="mc-wrap">' + phead(t("about"), t("aboutH"), t("aboutRole")) + '<div class="mc-about"><div><div class="mc-prose" style="margin-top:0">' + body + "</div>" +
       '<ul class="mc-principles"><li><b>' + esc(two("Document the process.", "Jarayonni hujjatlashtir.")) + "</b>" + esc(two("Notes, code and dates, as they happen.", "Qaydlar, kod va sanalar — sodir bo‘lganidek.")) + "</li><li><b>" +
       esc(two("Understand the fundamentals.", "Asoslarni tushun.")) + "</b>" + esc(two("Depth before speed.", "Tezlikdan oldin chuqurlik.")) + "</li><li><b>" + esc(two("Build something meaningful.", "Mazmunli narsa qur.")) + "</b>" + esc(two("Every topic ends in working code.", "Har bir mavzu ishlaydigan kod bilan tugaydi.")) + "</li></ul></div>" +
-      '<aside class="mc-about-card"><span class="mc-avatar">' + MARK + "</span><h2>Max</h2><p>" + esc(t("aboutRole")) + "</p><dl>" +
+      '<aside class="mc-about-card"><span class="mc-avatar">' + MARK + "</span><h2>" + esc(AUTHOR_NAME) + "</h2><p>" + esc(t("aboutRole")) + "</p><dl>" +
       (f ? "<div><dt>" + esc(t("currently")) + '</dt><dd><a href="/learn">' + esc(tx(f.title)) + "</a></dd></div>" : "") +
       "<div><dt>" + esc(t("basedIn")) + '</dt><dd><a href="https://uzleeder.uz/">UzLeeder</a> · ' + esc(two("Tashkent", "Toshkent")) + "</dd></div>" +
       "<div><dt>" + esc(t("links")) + '</dt><dd style="display:grid;gap:6px">' + lk.map(function (l) { return ext(l.label, l.url); }).join("") + "</dd></div></dl></aside></div></div>";

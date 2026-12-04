@@ -19,6 +19,7 @@ const MD = require("../../maxcode-md.js");
 const devSeed = require("./dev-seed");
 
 const BASE = "https://code.uzleeder.uz";
+const AUTHOR = { "@type": "Person", name: "Mehriddin Muhammad Al-Akbar", alternateName: "Max", url: BASE + "/about" };
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const txt = o => (o && typeof o === "object") ? (o.en || o.uz || "") : String(o || "");
 const origin = req => {
@@ -110,7 +111,7 @@ async function pageMeta(path, base) {
     return { title: "UzLeeder — " + (item.seoTitle || name), desc, url, type: "article", image: absImg(item.coverImage, base),
       ld: { "@context": "https://schema.org", "@type": "BlogPosting", headline: name, description: desc, url, datePublished: item.publishedAt, dateModified: item.updatedAt,
         image: item.coverImage ? absImg(item.coverImage, base) : undefined, inLanguage: item.content && item.content.uz && !item.content.en ? "uz" : "en",
-        author: { "@type": "Person", name: "Max", url: BASE + "/about" }, publisher: { "@type": "Organization", name: "UzLeeder", url: "https://uzleeder.uz" }, keywords: (item.tags || []).join(", ") || undefined } };
+        author: AUTHOR, publisher: { "@type": "Organization", name: "UzLeeder", url: "https://uzleeder.uz" }, keywords: (item.tags || []).join(", ") || undefined } };
   }
   if (sec === "projects") {
     const desc = item.seoDescription || txt(item.description) || SECTION.projects[1];
@@ -121,7 +122,7 @@ async function pageMeta(path, base) {
     const desc = item.seoDescription || txt(item.description).replace(/\s+/g, " ").slice(0, 160) || SECTION.videos[1];
     return { title: name + " — Video — Max’s Code", desc, url, type: "video.other", image: item.thumbnail,
       ld: { "@context": "https://schema.org", "@type": "VideoObject", name, description: desc, url, thumbnailUrl: item.thumbnail, uploadDate: item.youtubePublishedAt || item.publishedAt,
-        embedUrl: "https://www.youtube-nocookie.com/embed/" + item.youtubeId, contentUrl: item.url, author: { "@type": "Person", name: "Max", url: BASE + "/about" } } };
+        embedUrl: "https://www.youtube-nocookie.com/embed/" + item.youtubeId, contentUrl: item.url, author: AUTHOR } };
   }
   const desc = txt(item.explanation).replace(/\s+/g, " ").slice(0, 160) || SECTION.snippets[1];
   return { title: name + " — " + item.language + " snippet — Max’s Code", desc, url,
