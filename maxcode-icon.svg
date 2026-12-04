@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Max's Code">
-  <!-- Favicon: the M-C monogram on Charcoal. Dark Olive is 1.53:1 against
-       #20231C and would be invisible, so the mark uses the palette's lighter
-       greens here, as it does in the site's dark theme. -->
-  <rect width="512" height="512" rx="112" fill="#20231C"/>
+  <!-- Favicon / app icon. The guide sets this tile in Dark
+       Olive, so the mark itself uses the palette's lighter greens: the olive
+       would be invisible on its own colour. -->
+  <rect width="512" height="512" rx="112" fill="#34451B"/>
   <g transform="translate(10.2 50.2) scale(2.166)">
     <g fill="#A8C85A">
       <path d="M 35 110 L 72 60 L 105 93 L 155 43 C 160 38, 166 38, 170 42 L 174 46 L 105 115 L 72 82 L 52 109 L 66 123 L 55 134 Z"/>

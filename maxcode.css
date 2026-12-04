@@ -528,3 +528,15 @@ body.mc-page{background:var(--mc-ground);color:var(--mc-text)}
 .mc-page .mc-mark .mk-2{fill:var(--mc-mark-accent)}
 :root[data-theme="light"] .mc-page{--mc-mark-ink:#34451B;--mc-mark-accent:#C5D882}
 :root:not([data-theme="light"]) .mc-page{--mc-mark-ink:#A8C85A;--mc-mark-accent:#DCE9B1}
+
+/* ---------- the horizontal lockup ----------
+   The guide's Horizontal Logo: the mark, a vertical rule, then the wordmark
+   set in the brand face, uppercase and tracked. The accessible text stays
+   "Max's Code"; only its casing is presentational. */
+.mc-page .mc-sub-brand{
+  font-family:var(--display); font-weight:800; font-size:.95rem;
+  letter-spacing:.07em; text-transform:uppercase; gap:10px; color:var(--mc-text);
+}
+.mc-page .mc-sub-brand .mc-mark{padding-right:11px;border-right:1.5px solid var(--mc-line-2)}
+.mc-page .mc-beta{font-family:var(--mono);letter-spacing:.12em;font-weight:700}
+@media (max-width:640px){.mc-page .mc-sub-brand{font-size:.86rem;letter-spacing:.05em;gap:8px}}
