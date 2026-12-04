@@ -11,6 +11,10 @@ const mc = require("./maxcode");
 const { json } = require("./http");
 const { requireAuth } = require("./auth");
 const store = require("./store");
+// The browser bundle is UMD, so the same renderer runs here: one markdown
+// implementation for the server and the client, never two that drift.
+const MD = require("../../maxcode-md.js");
+const devSeed = require("./dev-seed");
 
 const BASE = "https://code.uzleeder.uz";
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -92,6 +96,81 @@ async function pageMeta(path, base) {
     ld: { "@context": "https://schema.org", "@type": "SoftwareSourceCode", name, description: desc, url, programmingLanguage: item.language } };
 }
 
+
+/* ---------------------------------------------------------------------------
+   Server-rendered article body.
+
+   The shell already carried correct meta, but the words arrived by fetch, so a
+   reader saw "Loading Max's Code…" and the article text was absent from the
+   HTML. For a publication that is the wrong way round: the text is the page.
+   This renders the article into <main> before it is sent. The client still
+   renders over it, so there is one source of truth for the view; this only
+   makes the first paint and the crawler's copy real.
+   --------------------------------------------------------------------------- */
+const READING_WPM = 200;              // a common figure for technical prose
+const readingMinutes = md => Math.max(1, Math.round(MD.words(md) / READING_WPM));
+
+const niceDate = v => {
+  const d = new Date(v);
+  return isNaN(d) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+};
+
+function articleBody(item, index) {
+  const name = txt(item.title), md = txt(item.content);
+  if (!md) return "";
+
+  // The renderer already assigns heading ids and returns the contents it
+  // built from them, so the two cannot disagree. Nothing to re-derive.
+  const rendered = MD.render(md);
+  const prose = rendered.html, toc = rendered.toc || [];
+
+  // Previous and next, in the order the journal itself lists them.
+  const list = (index && index.journal) || [];
+  const at = list.findIndex(r => r.slug === item.slug);
+  const prev = at > 0 ? list[at - 1] : null;
+  const next = at >= 0 && at < list.length - 1 ? list[at + 1] : null;
+  const seqLink = (r, cls, label) => !r ? "" :
+    '<a class="' + cls + '" href="/journal/' + esc(r.slug) + '"><small>' + label + "</small>" + esc(txt(r.title)) + "</a>";
+
+  const tags = (item.tags || []).slice(0, 8)
+    .map(t => '<a class="mc-chip" href="/topics/' + esc(t) + '">#' + esc(t) + "</a>").join("");
+
+  return '<article class="mc-article">' +
+    '<p class="mc-back"><a href="/journal">← Journal</a></p>' +
+    '<header class="mc-post-h">' +
+      (item.category ? '<p class="mc-kicker">' + esc(txt(item.category)) + "</p>" : "") +
+      "<h1>" + esc(name) + "</h1>" +
+      '<p class="mc-meta">' +
+        (item.publishedAt ? '<time datetime="' + esc(item.publishedAt) + '">' + esc(niceDate(item.publishedAt)) + "</time>" : "") +
+        '<span class="mc-dotsep">·</span><span>' + (Number(item.readingTime) > 0 ? Number(item.readingTime) : readingMinutes(md)) + " min read</span>" +
+      "</p>" +
+      (tags ? '<p class="mc-tags">' + tags + "</p>" : "") +
+    "</header>" +
+    (item.coverImage ? '<img class="mc-post-cover" src="' + esc(item.coverImage) + '" alt="" loading="lazy">' : "") +
+    (toc.length > 2 ? '<nav class="mc-toc" aria-label="On this page"><p class="mc-toc-h">On this page</p><ol>' +
+      toc.map(h => '<li class="lv' + h.level + '"><a href="#' + esc(h.id) + '">' + esc(h.text) + "</a></li>").join("") +
+      "</ol></nav>" : "") +
+    '<div class="mc-prose">' + prose + "</div>" +
+    (prev || next ? '<nav class="mc-seq" aria-label="More entries">' +
+      seqLink(prev, "pv", "Previous") + seqLink(next, "nx", "Next") + "</nav>" : "") +
+    "</article>";
+}
+
+// Only the article route is server-rendered so far; every other path keeps the
+// client's view untouched rather than growing a second copy of each one.
+async function pageBody(path) {
+  const parts = String(path || "").replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
+  if (parts[0] !== "journal" || !parts[1]) return "";
+  const item = store.configured()
+    ? await mc.publicItem("journal", parts[1]).catch(() => null)
+    : devSeed.item("journal", parts[1]);
+  if (!item) return "";
+  const index = store.configured()
+    ? await mc.publicIndex().catch(() => null)
+    : devSeed.seed();
+  return articleBody(item, index);
+}
+
 async function handle(req, res) {
   const q = req.query || {};
   const fail = e => json(res, e && e.status ? e.status : 500, { ok: false, error: e && e.status ? e.message : "Could not read Max’s Code" });
@@ -117,6 +196,14 @@ async function handle(req, res) {
       return res.end('<!doctype html><meta charset="utf-8"><title>Max’s Code</title><p>The page is temporarily unavailable. <a href="/">UzLeeder</a></p>');
     }
     try { if (store.configured()) html = setMeta(html, await pageMeta(String(q.mcpage), base)); } catch (e) { console.error("maxcode page meta:", e.message); }
+    try {
+      if (store.configured() || devSeed.enabled()) {
+        const body = await pageBody(String(q.mcpage));
+        // The client renders over this once it loads; until then the words are
+        // already here, which is what a crawler and a slow connection get.
+        if (body) html = html.replace(/(<main id="main"[^>]*>)/, (all, open) => open + body);
+      }
+    } catch (e) { console.error("maxcode page body:", e.message); }
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=0, s-maxage=120, stale-while-revalidate=600");
@@ -159,4 +246,4 @@ async function handle(req, res) {
   } catch (e) { if (!e.status) console.error("maxcode read:", e.message); res.setHeader("Cache-Control", "no-store"); return fail(e); }
 }
 
-module.exports = { handle, pageMeta, setMeta };
+module.exports = { handle, pageMeta, setMeta, articleBody, readingMinutes };

@@ -540,3 +540,16 @@ body.mc-page{background:var(--mc-ground);color:var(--mc-text)}
 .mc-page .mc-sub-brand .mc-mark{padding-right:11px;border-right:1.5px solid var(--mc-line-2)}
 .mc-page .mc-beta{font-family:var(--mono);letter-spacing:.12em;font-weight:700}
 @media (max-width:640px){.mc-page .mc-sub-brand{font-size:.86rem;letter-spacing:.05em;gap:8px}}
+
+/* ---------- article: contents, reading time, sequence ----------
+   The article body is rendered on the server now, so these style markup that
+   arrives in the HTML rather than markup the client builds. The renderer
+   shifts markdown ## to <h3>, so the contents nest at levels 3 and 4. */
+.mc-page .mc-toc{margin:28px 0;padding:18px 22px;border:1px solid var(--mc-line);border-radius:var(--mc-r-sm);background:var(--mc-panel-2)}
+.mc-page .mc-toc-h{margin:0 0 10px;font:700 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mc-muted)}
+.mc-page .mc-toc ol{margin:0;padding:0 0 0 18px;display:grid;gap:7px}
+.mc-page .mc-toc li.lv4{margin-left:16px}
+.mc-page .mc-toc a{color:var(--mc-text);text-decoration:none}
+.mc-page .mc-toc a:hover{color:var(--mc-accent);text-decoration:underline}
+.mc-page .mc-dotsep{margin:0 8px;opacity:.55}
+.mc-page .mc-prose :is(h2,h3,h4){scroll-margin-top:90px}
