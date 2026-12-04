@@ -15,11 +15,11 @@
       "destination": "/api/content?mcpage="
     },
     {
-      "source": "/:sec(journal|videos|projects|roadmap|snippets|topics|about)",
+      "source": "/:sec(journal|learn|videos|projects|roadmap|snippets|topics|about)",
       "destination": "/api/content?mcpage=:sec"
     },
     {
-      "source": "/:sec(journal|videos|projects|roadmap|snippets|topics|about)/:path*",
+      "source": "/:sec(journal|learn|videos|projects|roadmap|snippets|topics|about)/:path*",
       "destination": "/api/content?mcpage=:sec/:path*"
     },
     {
@@ -72,6 +72,10 @@
     }
   ],
   "functions": {
+    "api/content.js": {
+      "includeFiles": "maxcode.html",
+      "maxDuration": 30
+    },
     "api/**/*.js": {
       "maxDuration": 30
     }

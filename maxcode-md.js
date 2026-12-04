@@ -82,10 +82,22 @@
   }
   var slug = function (t) { return String(t).toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "").replace(/[^a-z0-9\u0400-\u04ff]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60); };
 
+  /* ---------- tables (GitHub style: | a | b | with a |---| row) ---------- */
+  var cells = function (row) { return row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); }); };
+  var isRule = function (row) { return /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(row || "") && /\|/.test(row); };
+  function table(head, rule, rows) {
+    var al = cells(rule).map(function (c) { return /^:-+:$/.test(c) ? "center" : /-:$/.test(c) ? "right" : ""; });
+    var td = function (tag, c, n) { return "<" + tag + (al[n] ? ' style="text-align:' + al[n] + '"' : "") + ">" + inline(esc(c)) + "</" + tag + ">"; };
+    return '<div class="mc-table" tabindex="0"><table><thead><tr>' + cells(head).map(function (c, n) { return td("th", c, n); }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return "<tr>" + cells(r).map(function (c, n) { return td("td", c, n); }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+  }
+  // callouts: a quote that starts with [!NOTE], [!TIP], [!IMPORTANT], [!WARNING] or [!CAUTION]
+  var CALLOUT = { note: "Note", tip: "Tip", important: "Important", warning: "Warning", caution: "Caution" };
+
   /* ---------- block Markdown ---------- */
   function render(md, opts) {
     opts = opts || {};
-    var lines = String(md == null ? "" : md).replace(/\r\n?/g, "\n").split("\n"), out = [], i = 0, toc = [];
+    var lines = String(md == null ? "" : md).replace(/\r\n?/g, "\n").split("\n"), out = [], i = 0, toc = [], ids = {};
     var para = [];
     var flush = function () { if (para.length) { out.push("<p>" + inline(esc(para.join(" "))) + "</p>"); para = []; } };
     while (i < lines.length) {
@@ -96,16 +108,36 @@
         i++; out.push(codeBlock(buf.join("\n"), m[1])); continue;
       }
       if ((m = /^(#{1,4})\s+(.+)$/.exec(ln))) {
-        flush(); var lvl = Math.max(2, Math.min(4, m[1].length + (opts.shift == null ? 1 : opts.shift))), txt = inline(esc(m[2].trim())), id = slug(m[2]);
+        flush(); var lvl = Math.max(2, Math.min(4, m[1].length + (opts.shift == null ? 1 : opts.shift))), txt = inline(esc(m[2].trim())), id = slug(m[2]) || "section";
+        // the same heading twice gets its own address, so the contents never point at the wrong one
+        if (ids[id]) id += "-" + (++ids[id]); else ids[id] = 1;
         toc.push({ level: lvl, id: id, text: m[2].trim() });
         out.push("<h" + lvl + ' id="' + id + '">' + txt + "</h" + lvl + ">"); i++; continue;
       }
       if (/^(-{3,}|\*{3,})\s*$/.test(ln)) { flush(); out.push("<hr/>"); i++; continue; }
-      if (/^>\s?/.test(ln)) { flush(); var q = []; while (i < lines.length && /^>\s?/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, "")); out.push("<blockquote>" + render(q.join("\n"), { shift: opts.shift }).html + "</blockquote>"); continue; }
+      if (/^\s*\|.*\|\s*$/.test(ln) && isRule(lines[i + 1])) {
+        flush(); var head = ln, rule = lines[i + 1], rows = []; i += 2;
+        while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) rows.push(lines[i++]);
+        out.push(table(head, rule, rows)); continue;
+      }
+      if (/^>\s?/.test(ln)) {
+        flush(); var q = []; while (i < lines.length && /^>\s?/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, ""));
+        var co = /^\[!(note|tip|important|warning|caution)\]\s*(.*)$/i.exec(q[0] || "");
+        if (co) {
+          var kind = co[1].toLowerCase(), title = co[2] ? inline(esc(co[2])) : CALLOUT[kind];
+          out.push('<aside class="mc-callout mc-callout-' + kind + '" role="note"><p class="mc-callout-t">' + title + "</p>" + render(q.slice(1).join("\n"), { shift: opts.shift }).html + "</aside>");
+        } else out.push("<blockquote>" + render(q.join("\n"), { shift: opts.shift }).html + "</blockquote>");
+        continue;
+      }
       if (/^\s*([-*])\s+/.test(ln) || /^\s*\d+[.)]\s+/.test(ln)) {
         flush(); var ordered = /^\s*\d+[.)]\s+/.test(ln), items = [];
         while (i < lines.length && (ordered ? /^\s*\d+[.)]\s+/ : /^\s*[-*]\s+/).test(lines[i])) items.push(lines[i++].replace(/^\s*(?:[-*]|\d+[.)])\s+/, ""));
-        out.push((ordered ? "<ol>" : "<ul>") + items.map(function (t) { return "<li>" + inline(esc(t)) + "</li>"; }).join("") + (ordered ? "</ol>" : "</ul>")); continue;
+        var tasks = !ordered && items.every(function (t) { return /^\[[ xX]\]\s+/.test(t); });
+        out.push((ordered ? "<ol>" : tasks ? '<ul class="mc-tasks">' : "<ul>") + items.map(function (t) {
+          if (!tasks) return "<li>" + inline(esc(t)) + "</li>";
+          var done = /^\[[xX]\]/.test(t);
+          return '<li class="' + (done ? "done" : "") + '"><span class="mc-task" aria-hidden="true">' + (done ? "✓" : "") + '</span><span class="pp-vh">' + (done ? "Done: " : "To do: ") + "</span>" + inline(esc(t.replace(/^\[[ xX]\]\s+/, ""))) + "</li>";
+        }).join("") + (ordered ? "</ol>" : "</ul>")); continue;
       }
       if (!ln.trim()) { flush(); i++; continue; }
       para.push(ln.trim()); i++;

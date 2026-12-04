@@ -4,97 +4,144 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>UzLeeder — Coding &amp; Learning Journey</title>
-<meta name="description" content="A public development journey through Python, software engineering, AI systems, experiments and the technologies shaping tomorrow — by UzLeeder’s founder."/>
+<meta name="description" content="An open record of Max’s journey through programming, software engineering, artificial intelligence and the technologies shaping tomorrow."/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://code.uzleeder.uz"/>
-<meta name="theme-color" content="#07090d"/>
+<meta name="theme-color" content="#20231C"/>
+<meta name="color-scheme" content="dark light"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
-<link rel="icon" type="image/svg+xml" href="/icon.svg"/>
+<link rel="icon" type="image/svg+xml" href="/maxcode-icon.svg"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-<link rel="alternate" type="application/rss+xml" title="Max’s Code sitemap" href="/sitemap.xml"/>
+<link rel="sitemap" type="application/xml" title="Max’s Code sitemap" href="/sitemap.xml"/>
 <meta property="og:type" content="website"/>
-<meta property="og:site_name" content="UzLeeder"/>
+<meta property="og:site_name" content="Max’s Code"/>
 <meta property="og:title" content="UzLeeder — Coding &amp; Learning Journey"/>
-<meta property="og:description" content="A public development journey through Python, software engineering, AI systems, experiments and the technologies shaping tomorrow — by UzLeeder’s founder."/>
+<meta property="og:description" content="An open record of Max’s journey through programming, software engineering, artificial intelligence and the technologies shaping tomorrow."/>
 <meta property="og:url" content="https://code.uzleeder.uz"/>
 <meta property="og:image" content="https://uzleeder.uz/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="UzLeeder — Coding &amp; Learning Journey"/>
-<meta name="twitter:description" content="A public development journey through Python, software engineering, AI systems, experiments and the technologies shaping tomorrow — by UzLeeder’s founder."/>
+<meta name="twitter:description" content="An open record of Max’s journey through programming, software engineering, artificial intelligence and the technologies shaping tomorrow."/>
 <meta name="twitter:image" content="https://uzleeder.uz/og-image.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/style.css?v=12.7"/>
-<link rel="stylesheet" href="/partner.css?v=6"/>
-<link rel="stylesheet" href="/maxcode.css?v=19"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/maxcode.css?v=40"/>
 <script>
-  // same pre-paint step as the other pages: saved theme, no colour flash
+  // pre-paint: the saved theme (dark is the default), so the page never flashes the other one
   (function () {
-    var d = document.documentElement;
+    var d = document.documentElement, t = null;
     d.classList.add("js");
-    try {
-      var ds = JSON.parse(localStorage.getItem("uzleeder_design") || "null");
-      if (ds && ds.css) { var st = document.createElement("style"); st.id = "cmsDesign"; st.textContent = ds.css; document.head.appendChild(st); }
-      if (ds && ds.attrs) for (var an in ds.attrs) if (/^data-ds-[a-z]+$/.test(an) && /^[a-z]+$/.test(ds.attrs[an])) d.setAttribute(an, ds.attrs[an]);
-      var t = localStorage.getItem("uzleeder_theme");
-      if (t !== "light" && t !== "dark") t = ds && (ds.mode === "light" || ds.mode === "dark") ? ds.mode : window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      d.setAttribute("data-theme", t);
-    } catch (e) {}
+    try { t = localStorage.getItem("mc_theme") || localStorage.getItem("uzleeder_theme"); } catch (e) {}
+    var theme = t === "light" ? "light" : "dark";
+    d.setAttribute("data-theme", theme);
+    document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#F7F6EF" : "#20231C";
   })();
 </script>
-<script src="/maxcode-md.js?v=2" defer></script>
-<script src="/maxcode.js?v=8" defer></script>
+<script src="/maxcode-md.js?v=3" defer></script>
+<script src="/maxcode.js?v=35" defer></script>
 <script src="/uz-latin.js?v=2"></script>
 </head>
-<body class="pp-page mc-page">
+<body class="mc-page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <symbol id="brand-mark" viewBox="0 0 48 44"><path d="M4 41 24 5l20 36" style="fill:none;stroke:var(--accent);stroke-width:7;stroke-miterlimit:10"/><path d="M14 41 24 23l10 18" style="fill:none;stroke:var(--mark-inner);stroke-width:5.5;stroke-miterlimit:10"/></symbol>
+  <symbol id="brand-mark" viewBox="0 0 48 44"><path d="M4 41 24 5l20 36" style="fill:none;stroke:var(--uzl-red);stroke-width:7;stroke-miterlimit:10"/><path d="M14 41 24 23l10 18" style="fill:none;stroke:var(--uzl-inner);stroke-width:5.5;stroke-miterlimit:10"/></symbol>
+  <symbol id="mc-mark" viewBox="31 34 165 122"><g style="fill:var(--mark-ink, #DCE9B1)"><path d="M 35 110 L 72 60 L 105 93 L 155 43 C 160 38, 166 38, 170 42 L 174 46 L 105 115 L 72 82 L 52 109 L 66 123 L 55 134 Z"/><path d="M 140 96 L 118 118 L 152 152 L 192 112 L 175 95 L 175 115 L 152 132 L 138 118 L 140 116 Z"/></g><g style="fill:var(--mark-accent, #A8C85A)"><path d="M 55 134 L 68 147 C 82 138, 86 122, 80 109 L 66 123 Z"/><path d="M 140 96 L 175 61 L 186 72 L 175 83 L 175 95 L 168 88 L 140 116 Z"/></g></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
-  <symbol id="i-term" viewBox="0 0 24 24"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
 </defs></svg>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="mc-skip" href="#main">Skip to content</a>
+<div class="mc-progress-bar" id="mcProgress" aria-hidden="true"></div>
 
-<header class="mc-sub mc-top" id="navbar" aria-label="Max’s Code">
-  <div class="container mc-sub-in">
-    <div class="mc-brandrow">
-      <a href="https://uzleeder.uz/" class="logo mc-logo" aria-label="UzLeeder — home"><svg class="logo-mark" width="30" height="28" aria-hidden="true"><use href="#brand-mark"/></svg><span class="logo-text"><span class="logo-word"><span class="uz">Uz</span><span class="lee">Leeder</span></span><span class="logo-tag">For Leaders</span></span></a>
+<header class="mc-hd" id="navbar">
+  <div class="mc-wrap mc-hd-in">
+    <div class="mc-brand">
+      <a href="https://uzleeder.uz/" class="mc-uzl" aria-label="UzLeeder — home"><svg class="mc-uzl-mark" width="26" height="24" aria-hidden="true"><use href="#brand-mark"/></svg><span class="mc-uzl-t"><span class="mc-uzl-w"><span class="uz">Uz</span><span class="lee">Leeder</span></span><span class="mc-uzl-tag">For Leaders</span></span></a>
       <span class="mc-brand-sep" aria-hidden="true">/</span>
-      <a href="/" class="mc-sub-brand"><span aria-hidden="true">&gt;_</span> Max’s Code <b class="mc-beta">Beta/Demo</b></a>
+      <a href="/" class="mc-lockup" aria-label="Max’s Code — home"><svg class="mc-mark" aria-hidden="true" focusable="false"><use href="#mc-mark"/></svg><span class="mc-lockup-w">Max’s Code <span class="mc-lockup-tagline" data-en="Learning Today. Engineering Tomorrow." data-uz="Bugun o‘rganamiz. Ertaga yaratamiz.">Learning Today. Engineering Tomorrow.</span></span></a>
     </div>
-    <nav class="mc-sub-links" id="mcSub" aria-label="Max’s Code sections">
-      <a href="/journal" data-sec="journal">Journal</a>
-      <a href="/videos" data-sec="videos">Videos</a>
-      <a href="/projects" data-sec="projects">Projects</a>
-      <a href="/roadmap" data-sec="roadmap">Roadmap</a>
-      <a href="/snippets" data-sec="snippets">Snippets</a>
-      <a href="/topics" data-sec="topics">Topics</a>
-      <a href="/about" data-sec="about">About</a>
+    <nav class="mc-nav" id="mcNav" aria-label="Max’s Code">
+      <a href="/" data-sec="" data-en="Home" data-uz="Bosh sahifa">Home</a>
+      <a href="/journal" data-sec="journal" data-en="Journal" data-uz="Jurnal">Journal</a>
+      <a href="/learn" data-sec="learn" data-en="Learn" data-uz="O‘rganish">Learn</a>
+      <a href="/projects" data-sec="projects" data-en="Projects" data-uz="Loyihalar">Projects</a>
+      <a href="/snippets" data-sec="snippets" data-en="Snippets" data-uz="Snippetlar">Snippets</a>
+      <a href="/videos" data-sec="videos" data-en="Videos" data-uz="Videolar">Videos</a>
+      <a href="/roadmap" data-sec="roadmap" data-en="Roadmap" data-uz="Yo‘l xaritasi">Roadmap</a>
+      <a href="/about" data-sec="about" data-en="About" data-uz="Haqida">About</a>
     </nav>
     <div class="mc-tools">
-      <div class="mc-lang" role="group" aria-label="Content language">
+      <button type="button" class="mc-search-btn" id="mcSearchBtn" aria-haspopup="dialog" aria-controls="mcSearch" aria-labelledby="mcSearchLabel"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="mc-search-l" id="mcSearchLabel" data-en="Search" data-uz="Qidirish">Search</span><kbd class="mc-kbd" id="mcKbd">Ctrl K</kbd></button>
+      <div class="mc-lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="uz" aria-pressed="false">UZ</button>
       </div>
-      <button class="theme-btn mc-theme" id="themeToggle" type="button" aria-label="Toggle dark and light theme"><svg class="ico sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
-      <a class="mc-login" id="mcLogin" href="/app" data-tip="Beta/Demo" aria-label="Login (Beta/Demo)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Login</span></a>
+      <button class="mc-icon-btn mc-theme" id="themeToggle" type="button" aria-label="Dark mode"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <a class="mc-login" id="mcLogin" href="/app" data-tip="Beta/Demo" aria-label="Login to the learning app (Beta/Demo)"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-en="Login" data-uz="Kirish">Login</span></a>
+      <button class="mc-icon-btn mc-menu-btn" id="mcMenuBtn" type="button" aria-label="Open menu" aria-controls="mcMenu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
 
-<main id="main" class="mc-main" tabindex="-1" aria-live="polite">
-  <noscript><div class="container mc-noscript"><h1>Max’s Code</h1><p>Learning Today. Engineering Tomorrow. This section needs JavaScript to load the journal, projects and snippets.</p></div></noscript>
-  <div class="container mc-loading" id="mcView"><p class="mc-muted">Loading Max’s Code…</p></div>
+<div class="mc-menu" id="mcMenu" hidden>
+  <div class="mc-menu-in" role="dialog" aria-modal="true" aria-label="Menu">
+    <nav class="mc-menu-nav" aria-label="Max’s Code"></nav>
+    <div class="mc-menu-foot">
+      <div class="mc-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="uz" aria-pressed="false">UZ</button></div>
+      <button class="mc-icon-btn mc-theme" type="button" data-theme-toggle aria-label="Dark mode"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <a class="mc-login" href="/app"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-en="Login · Beta/Demo" data-uz="Kirish · Beta/Demo">Login · Beta/Demo</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="mc-search" id="mcSearch" hidden>
+  <div class="mc-search-in" role="dialog" aria-modal="true" aria-labelledby="mcSearchTitle">
+    <h2 class="pp-vh" id="mcSearchTitle" data-en="Search Max’s Code" data-uz="Max’s Code bo‘yicha qidirish">Search Max’s Code</h2>
+    <div class="mc-search-field">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="mcSearchQ" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="mcSearchList" aria-autocomplete="list" placeholder="Search articles, lessons, projects, snippets, videos…"/>
+      <button type="button" class="mc-icon-btn" id="mcSearchClose" aria-label="Close search"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="mc-search-cats" id="mcSearchCats" role="group" aria-label="Filter by type"></div>
+    <ul class="mc-search-list" id="mcSearchList" role="listbox" aria-label="Results"></ul>
+    <p class="mc-search-foot"><span><kbd class="mc-kbd">↑</kbd><kbd class="mc-kbd">↓</kbd> <span data-en="move" data-uz="tanlash">move</span></span><span><kbd class="mc-kbd">Enter</kbd> <span data-en="open" data-uz="ochish">open</span></span><span><kbd class="mc-kbd">Esc</kbd> <span data-en="close" data-uz="yopish">close</span></span></p>
+  </div>
+</div>
+
+<main id="main" class="mc-main" tabindex="-1">
+  <noscript><div class="mc-wrap mc-noscript"><h1>Max’s Code</h1><p>Learning Today. Engineering Tomorrow. This site needs JavaScript to load the journal, lessons, projects and snippets.</p></div></noscript>
+  <div id="mcView" aria-busy="true"><!--ssr--><div class="mc-wrap mc-skel" aria-hidden="true"><i class="w40"></i><i class="h1"></i><i class="w70"></i><div class="mc-skel-grid"><i class="card"></i><i class="card"></i><i class="card"></i></div></div><p class="pp-vh">Loading Max’s Code…</p><!--/ssr--></div>
 </main>
 
-<footer class="su-foot pp-foot">
-  <div class="container">
-    <a href="https://uzleeder.uz/" class="logo" aria-label="UzLeeder — home"><svg class="logo-mark" width="28" height="26" aria-hidden="true"><use href="#brand-mark"/></svg><span class="logo-text"><span class="logo-word"><span class="uz">Uz</span><span class="lee">Leeder</span></span></span></a>
-    <nav aria-label="Footer"><a href="https://uzleeder.uz/" data-en="Home" data-uz="Bosh sahifa">Home</a><a href="https://uzleeder.uz/startups" data-en="Startups" data-uz="Startaplar">Startups</a><a href="/" aria-current="page">Max’s Code</a><a href="https://uzleeder.uz/partners" data-en="Partners" data-uz="Hamkorlar">Partners</a></nav>
-    <small data-en="Learn. Build. Share. Evolve. · © 2026 UzLeeder · Tashkent" data-uz="O‘rgan. Qur. Ulash. Rivojlan. · © 2026 UzLeeder · Toshkent">Learn. Build. Share. Evolve. · © 2026 UzLeeder · Tashkent</small>
+<footer class="mc-ft">
+  <div class="mc-wrap">
+    <div class="mc-ft-top">
+      <div class="mc-ft-brand">
+        <a href="/" class="mc-lockup" aria-label="Max’s Code — home"><svg class="mc-mark" aria-hidden="true" focusable="false"><use href="#mc-mark"/></svg><span class="mc-lockup-w" aria-hidden="true">Max’s Code</span></a>
+        <p class="mc-ft-line" data-en="Learning Today. Engineering Tomorrow." data-uz="Bugun o‘rganaman. Ertaga quraman.">Learning Today. Engineering Tomorrow.</p>
+        <p class="mc-ft-small" data-en="An open record of one developer’s journey — part of UzLeeder." data-uz="Bir dasturchining ochiq yo‘l kundaligi — UzLeeder’ning bir qismi.">An open record of one developer’s journey — part of UzLeeder.</p>
+      </div>
+      <nav class="mc-ft-col" aria-labelledby="ftExplore"><h2 id="ftExplore" data-en="Explore" data-uz="Bo‘limlar">Explore</h2>
+        <a href="/journal" data-en="Journal" data-uz="Jurnal">Journal</a><a href="/learn" data-en="Learn" data-uz="O‘rganish">Learn</a><a href="/projects" data-en="Projects" data-uz="Loyihalar">Projects</a><a href="/snippets" data-en="Snippets" data-uz="Snippetlar">Snippets</a><a href="/videos" data-en="Videos" data-uz="Videolar">Videos</a><a href="/roadmap" data-en="Roadmap" data-uz="Yo‘l xaritasi">Roadmap</a></nav>
+      <nav class="mc-ft-col" aria-labelledby="ftMore"><h2 id="ftMore" data-en="More" data-uz="Yana">More</h2>
+        <a href="/topics" data-en="Topics" data-uz="Mavzular">Topics</a><a href="/about" data-en="About Max" data-uz="Max haqida">About Max</a><a href="/app" data-en="Learning app (Beta)" data-uz="O‘quv ilovasi (Beta)">Learning app (Beta)</a><a href="/sitemap.xml" data-en="Sitemap" data-uz="Sayt xaritasi">Sitemap</a></nav>
+      <nav class="mc-ft-col" aria-labelledby="ftUzl"><h2 id="ftUzl">UzLeeder</h2>
+        <a href="https://uzleeder.uz/" data-en="uzleeder.uz" data-uz="uzleeder.uz">uzleeder.uz</a><a href="https://uzleeder.uz/startups" data-en="Startups" data-uz="Startaplar">Startups</a><a href="https://uzleeder.uz/partners" data-en="Partners" data-uz="Hamkorlar">Partners</a><a href="https://uzleeder.uz/vision" data-en="Vision" data-uz="Vizyon">Vision</a></nav>
+    </div>
+    <div class="mc-ft-base">
+      <a href="https://uzleeder.uz/" class="mc-uzl mc-uzl-sm" aria-label="UzLeeder — home"><svg class="mc-uzl-mark" width="20" height="18" aria-hidden="true"><use href="#brand-mark"/></svg><span class="mc-uzl-w"><span class="uz">Uz</span><span class="lee">Leeder</span></span></a>
+      <small data-en="Learn with curiosity. Build with knowledge. Engineer with purpose. · © 2026 UzLeeder · Tashkent" data-uz="Qiziqish bilan o‘rgan. Bilim bilan qur. Maqsad bilan yarat. · © 2026 UzLeeder · Toshkent">Learn with curiosity. Build with knowledge. Engineer with purpose. · © 2026 UzLeeder · Tashkent</small>
+    </div>
   </div>
 </footer>
+<div class="mc-toasts" id="mcToasts" role="status" aria-live="polite"></div>
 </body>
 </html>

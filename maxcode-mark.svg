@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Max's Code">
+  <!-- Max's Code M-C monogram. Dark Olive #34451B with Light Botanical
+       #C5D882 accents, as the brand pack specifies. The inline copy in
+       maxcode.html carries the same paths with themed fills. -->
+  <g fill="#34451B">
+    <!-- Left 'M' peak and diagonal arm -->
+    <path d="M 35 110
+             L 72 60
+             L 105 93
+             L 155 43
+             C 160 38, 166 38, 170 42
+             L 174 46
+             L 105 115
+             L 72 82
+             L 52 109
+             L 66 123
+             L 55 134
+             Z" />
+    <!-- Bottom-right interlocking 'C' base -->
+    <path d="M 140 96
+             L 118 118
+             L 152 152
+             L 192 112
+             L 175 95
+             L 175 115
+             L 152 132
+             L 138 118
+             L 140 116
+             Z" />
+  </g>
+  <g fill="#C5D882">
+    <!-- Bottom-left leaf terminal -->
+    <path d="M 55 134
+             L 68 147
+             C 82 138, 86 122, 80 109
+             L 66 123
+             Z" />
+    <!-- Upper-right ribbon accent -->
+    <path d="M 140 96
+             L 175 61
+             L 186 72
+             L 175 83
+             L 175 95
+             L 168 88
+             L 140 116
+             Z" />
+  </g>
+</svg>

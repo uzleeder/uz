@@ -424,7 +424,7 @@ async function telegram(id, p, actor, tg) {
 async function sitemapUrls() {
   const base = "https://code.uzleeder.uz", P = await publishedAll();
   const tags = new Set(); ["journal", "snippet", "video", "project"].forEach(k => P[k].forEach(r => (r.tags || []).forEach(t => tags.add(t))));
-  return ["", "/journal", "/videos", "/projects", "/roadmap", "/snippets", "/topics", "/about"].map(p => ({ loc: base + p }))
+  return ["", "/journal", "/learn", "/videos", "/projects", "/roadmap", "/snippets", "/topics", "/about"].map(p => ({ loc: base + p }))
     .concat(["journal", "project", "snippet", "video"].flatMap(k => P[k].map(r => ({ loc: base + "/" + SEC[k] + "/" + r.slug, lastmod: (r.updatedAt || r.publishedAt || "").slice(0, 10) }))))
     .concat([...tags].filter(t => SLUG.test(t)).sort().map(t => ({ loc: base + "/topics/" + t })));
 }
