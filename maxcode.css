@@ -503,3 +503,17 @@ body.mc-page{background:var(--mc-ground);color:var(--mc-text)}
 .mc-page .mc-st dd .mc-muted,.mc-page .mc-st time,.mc-page .mc-st-foot{color:var(--mc-com)}
 .mc-page .mc-st dd a{color:var(--mc-ivory);text-decoration-color:rgba(247,246,239,.45)}
 .mc-page .mc-code figcaption{border-bottom-color:rgba(247,246,239,.14)}
+
+/* ---------- the pack's typefaces ----------
+   Plus Jakarta Sans for headings and UI, Fira Code for code and technical
+   text. Both are added to the one Google Fonts request the page already
+   makes, as variable ranges, so each costs a single file. The old families
+   stay loaded and stay as the fallback, because the UzLeeder wordmark is set
+   in them: the company mark keeps its own typeface the way it keeps its own
+   colours. */
+.mc-page{
+  --font:'Plus Jakarta Sans','Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Plus Jakarta Sans','Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Fira Code',ui-monospace,'Cascadia Mono','Consolas',monospace;
+}
+.mc-page :is(.mc-logo,.mc-uz){--display:'Outfit','Manrope',system-ui,sans-serif}
