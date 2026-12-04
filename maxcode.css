@@ -272,93 +272,99 @@ a.mc-chip:hover{color:var(--text);border-color:var(--text)}
 @media (max-width:640px){.mc-top .mc-brand-sep{display:none}.mc-top .mc-brandrow{gap:9px}.mc-top .mc-sub-in{gap:8px}}
 
 /* ==========================================================================
-   Max's Code — green on black (2026-12)
+   Max's Code — the official brand palette (2026-12)
 
-   This replaces three visual layers that had accumulated here: glassmorphism,
-   then neumorphism, then neo+glass. Each overrode the one before, several with
-   :not(#_) to win a specificity fight, and a card ended up carrying a glass
-   background, a neumorphic shadow and a blur at once. Hence one layer, and the
-   rule that new ideas edit it rather than stack on it.
+   Dark Olive #34451B (primary) · Botanical Green #A8C85A (accent)
+   Light Botanical #DCE9B1 · Sage #87956A
+   Ivory #F7F6EF · White #FFFFFF · Charcoal #20231C · Stone #DBD5C8
+   Radii 8 / 12 / 16, spacing on an 8px grid, as the pack specifies.
 
-   The look: a near-black ground, one green panel carrying the hero, soft dark
-   panels for everything else, mint as the brightest tone. Big radii, few
-   borders, depth from the surface step rather than from outlines.
+   This also replaces three visual layers that had accumulated here:
+   glassmorphism, then neumorphism, then neo+glass. Each overrode the one
+   before, several with :not(#_) to win a specificity fight, so a single card
+   carried a glass background, a neumorphic shadow and a blur at once. One
+   layer now, and new ideas edit it rather than stack on it.
 
-   Contrast was measured, not eyeballed. Every text tone clears 4.5:1 on all
-   four dark surfaces. The hero gradient deliberately stops at #6FA47D rather
-   than running down to the deepest green: dark ink on #4C7D5B is 3.81:1 and
-   fails, so the deep green is only ever a fill under mint text (4.78:1), and
-   the light half of the range is the only part that carries ink.
+   Contrast was measured, and the palette has three traps worth stating, since
+   the obvious pairing fails each time:
+     · On ivory, Botanical (1.75), Sage (2.97) and Stone (1.35) are not text.
+       They are fills and edges; type is Dark Olive or Charcoal.
+     · On charcoal, Dark Olive is 1.53 and is not text either — there the
+       accent is Botanical, which reads at 8.40.
+     · White on Sage is 3.21 and fails; Sage carries Charcoal, not white.
+   The Botanical→Olive gradient cannot carry one ink: olive holds at the
+   botanical end (5.50) but is gone by the middle (3.27), and ivory fails at
+   the light end. So it stays decorative and never sits under type.
    ========================================================================== */
 
 .mc-page{
-  --mc-ink:#0C1810;
-  --mc-green:#7FBA8F; --mc-green-lo:#A8CFB3; --mc-green-mid:#6FA47D; --mc-green-deep:#4C7D5B;
-  --mc-green-head:#204A2D;
-  --mc-mint:#CFE5D0;
-  --mc-r:26px; --mc-r-sm:18px; --mc-r-xs:12px;
-  --mc-lift:0 18px 44px -26px rgba(0,0,0,.85);
-  --mc-lift-2:0 28px 60px -28px rgba(0,0,0,.9);
+  --mc-olive:#34451B; --mc-botanical:#A8C85A; --mc-light-bot:#DCE9B1; --mc-sage:#87956A;
+  --mc-ivory:#F7F6EF; --mc-white:#FFFFFF; --mc-charcoal:#20231C; --mc-stone:#DBD5C8;
+  --mc-grad:linear-gradient(90deg,var(--mc-botanical),var(--mc-olive));
+  --mc-r:16px; --mc-r-sm:12px; --mc-r-xs:8px;
+}
+/* Light is the brand's default: the pack's applications are all on ivory. */
+:root[data-theme="light"] .mc-page{
+  --mc-ground:#F7F6EF; --mc-panel:#FFFFFF; --mc-panel-2:#F2F1E7; --mc-panel-hi:#EAE9DC;
+  --mc-line:rgba(32,35,28,.12); --mc-line-2:rgba(32,35,28,.26);
+  --mc-text:#20231C; --mc-muted:#555B4C;
+  --mc-accent:#34451B;            /* type and fills on a light ground */
+  --mc-on-accent:#F7F6EF;
+  --mc-lift:0 12px 28px -20px rgba(32,35,28,.45);
+  --mc-lift-2:0 20px 44px -24px rgba(32,35,28,.5);
 }
 :root:not([data-theme="light"]) .mc-page{
-  --mc-ground:#090B09; --mc-panel:#151816; --mc-panel-2:#1F2420; --mc-panel-hi:#28302A;
-  --mc-line:rgba(255,255,255,.09); --mc-line-2:rgba(255,255,255,.17);
-  --mc-text:#E8F0E9; --mc-muted:#9DA89F;
-}
-:root[data-theme="light"] .mc-page{
-  --mc-ground:#EEF3EE; --mc-panel:#FFFFFF; --mc-panel-2:#F6FAF6; --mc-panel-hi:#E9F1EA;
-  --mc-line:rgba(12,24,16,.10); --mc-line-2:rgba(12,24,16,.20);
-  --mc-text:#0C1810; --mc-muted:#5B675F;
-  --mc-lift:0 16px 38px -28px rgba(12,24,16,.4);
-  --mc-lift-2:0 24px 54px -30px rgba(12,24,16,.45);
+  --mc-ground:#14170F; --mc-panel:#20231C; --mc-panel-2:#2A2E24; --mc-panel-hi:#343A2C;
+  --mc-line:rgba(247,246,239,.10); --mc-line-2:rgba(247,246,239,.20);
+  --mc-text:#F7F6EF; --mc-muted:#AFB3A3;
+  --mc-accent:#A8C85A;            /* olive is 1.53 here, so the accent flips */
+  --mc-on-accent:#20231C;
+  --mc-lift:0 16px 40px -26px rgba(0,0,0,.85);
+  --mc-lift-2:0 26px 56px -28px rgba(0,0,0,.9);
 }
 
-/* Feed the new palette through the tokens the existing rules already read, so
-   the whole page moves with it instead of needing a rule per component. */
+/* Feed the palette through the tokens the existing rules already read, so the
+   whole page moves with it instead of needing a rule per component. */
 .mc-page{
   --bg:var(--mc-ground); --bg-2:var(--mc-panel);
   --surface:var(--mc-panel); --surface-2:var(--mc-panel-2);
   --line:var(--mc-line); --line-2:var(--mc-line-2);
   --text:var(--mc-text); --muted:var(--mc-muted); --faint:var(--mc-muted);
-  --accent:var(--mc-green); --accent-rgb:127,186,143; --on-accent:var(--mc-ink);
+  --accent:var(--mc-accent); --on-accent:var(--mc-on-accent);
   --radius:var(--mc-r); --radius-sm:var(--mc-r-sm);
 }
+:root[data-theme="light"] .mc-page{--accent-rgb:52,69,27}
+:root:not([data-theme="light"]) .mc-page{--accent-rgb:168,200,90}
 
-body.mc-page{
-  background:
-    radial-gradient(820px 560px at 84% -6%, rgba(127,186,143,.12), transparent 64%),
-    radial-gradient(680px 520px at -6% 58%, rgba(76,125,91,.10), transparent 62%),
-    var(--mc-ground);
-  background-attachment:fixed;
-  color:var(--mc-text);
-}
+body.mc-page{background:var(--mc-ground);color:var(--mc-text)}
 
 /* ---------- the one header ---------- */
 .mc-page .mc-sub{
-  background:color-mix(in srgb, var(--mc-ground) 78%, transparent);
+  background:color-mix(in srgb, var(--mc-ground) 82%, transparent);
   border-top:0; border-bottom:1px solid var(--mc-line);
-  -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(130%); backdrop-filter:blur(16px) saturate(130%);
   box-shadow:none;
 }
-.mc-page .mc-sub.scrolled{box-shadow:0 18px 40px -34px rgba(0,0,0,.9)}
+.mc-page .mc-sub.scrolled{box-shadow:var(--mc-lift)}
 .mc-page .mc-sub-links a{border-radius:999px;box-shadow:none;background:transparent;transition:color .15s,background-color .15s}
 .mc-page .mc-sub-links a:hover{background:var(--mc-panel-2);color:var(--mc-text);box-shadow:none}
-.mc-page .mc-sub-links a.on{background:var(--mc-green);color:var(--mc-ink);box-shadow:none}
-.mc-page .mc-top .mc-logo{
-  border-radius:var(--mc-r-xs); border:1px solid var(--mc-line);
-  background:var(--mc-panel); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none;
-}
+.mc-page .mc-sub-links a.on{background:var(--mc-accent);color:var(--mc-on-accent);box-shadow:none}
 .mc-page .mc-lang{border:1px solid var(--mc-line-2);border-radius:999px;padding:2px;box-shadow:none;background:transparent}
 .mc-page .mc-lang button{border-radius:999px;box-shadow:none}
-.mc-page .mc-lang button[aria-pressed="true"]{background:var(--mc-green);color:var(--mc-ink);box-shadow:none}
-.mc-page .mc-beta{color:var(--mc-green)}
-.mc-page .mc-uz .lee{color:var(--mc-green)}
-.mc-page .mc-sub-brand span{color:var(--mc-green)}
+.mc-page .mc-lang button[aria-pressed="true"]{background:var(--mc-accent);color:var(--mc-on-accent);box-shadow:none}
+.mc-page .mc-beta{color:var(--mc-accent)}
+.mc-page .mc-sub-brand span{color:var(--mc-accent)}
+
+/* The company mark is the company's, not this section's. This layer recolours
+   --accent for everything inside .mc-page, and the logo reads that same token,
+   so without pinning it back the Λ and "Leeder" turn green with the page. */
+.mc-page :is(.mc-logo,.mc-uz){--accent:var(--brand);--accent-rgb:var(--brand-rgb)}
+.mc-page :is(.mc-logo,.mc-uz) .lee{color:var(--brand)}
 
 /* ---------- one panel treatment ---------- */
 .mc-page :is(.mc-card,.mc-stages li,.mc-seq a,.mc-topics li,.mc-connected,
              .mc-follow-a,.mc-highlights li,.mc-hit,.mc-empty){
-  background:linear-gradient(180deg,var(--mc-panel-2),var(--mc-panel));
+  background:var(--mc-panel);
   border:1px solid var(--mc-line);
   border-radius:var(--mc-r);
   box-shadow:var(--mc-lift);
@@ -366,67 +372,61 @@ body.mc-page{
   transition:border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
 }
 .mc-page :is(.mc-card,.mc-seq a,.mc-follow-a):hover{
-  border-color:var(--mc-line-2);
-  transform:translateY(-3px);
-  box-shadow:var(--mc-lift-2);
+  border-color:var(--mc-line-2); transform:translateY(-3px); box-shadow:var(--mc-lift-2);
 }
-.mc-page .mc-empty{border-style:dashed;box-shadow:none;background:var(--mc-panel)}
+.mc-page .mc-empty{border-style:dashed;box-shadow:none;background:var(--mc-panel-2)}
 
-/* ---------- hero: the green panel ---------- */
-.mc-page .mc-hero{background-image:none;min-height:auto;padding:clamp(24px,5vh,56px) 0}
+/* ---------- hero: the Light Botanical panel ---------- */
+.mc-page .mc-hero{background-image:none;min-height:auto;padding:clamp(24px,5vh,48px) 0}
 .mc-page .mc-hero::after{content:none}
-.mc-page .mc-hero-in{align-items:stretch;gap:clamp(18px,2.4vw,28px)}
+.mc-page .mc-hero-in{align-items:stretch;gap:24px}
 .mc-page .mc-hero-t{
-  /* stops at the mid green on purpose: ink fails on the deepest tone */
-  background:linear-gradient(158deg,var(--mc-green-lo) 0%,#8FBF9D 55%,var(--mc-green-mid) 100%);
-  color:var(--mc-ink);
-  border-radius:clamp(22px,2.6vw,34px);
-  padding:clamp(26px,3.4vw,46px);
+  background:var(--mc-light-bot);
+  color:var(--mc-olive);
+  border-radius:var(--mc-r);
+  padding:clamp(24px,3.2vw,48px);
   display:flex; flex-direction:column; justify-content:center;
   box-shadow:var(--mc-lift-2);
-  min-width:0;
+  min-width:0; position:relative; overflow:hidden;
 }
-.mc-page .mc-hero-t h1{color:var(--mc-ink);letter-spacing:-.02em}
-.mc-page .mc-hero-t .mc-h1b{color:var(--mc-green-head)}
-.mc-page .mc-hero-t :is(.mc-kicker,.mc-lede,.mc-stats,.mc-philo-s){color:rgba(12,24,16,.76)}
-.mc-page .mc-hero-t .mc-kicker span{color:var(--mc-green-head)}
+/* the brand gradient, used as the pack uses it: a bar, never under type */
+.mc-page .mc-hero-t::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--mc-grad)}
+.mc-page .mc-hero-t h1{color:var(--mc-olive);letter-spacing:-.02em}
+.mc-page .mc-hero-t .mc-h1b{color:#56742B}
+.mc-page .mc-hero-t :is(.mc-kicker,.mc-lede,.mc-stats,.mc-philo-s){color:rgba(32,35,28,.78)}
+.mc-page .mc-hero-t .mc-kicker span{color:var(--mc-olive)}
 .mc-page .mc-hero-t .mc-lede{max-width:46ch}
 
-/* The terminal keeps its own dark, so the code reads as code against the green. */
+/* Code stays on charcoal in both themes, as the pack's code block does. */
 .mc-page .mc-editor,.mc-page .mc-status{
-  background:linear-gradient(180deg,#191D1A,#101310);
+  background:var(--mc-charcoal);
   border:1px solid var(--mc-line);
-  border-radius:clamp(18px,2.2vw,26px);
+  border-radius:var(--mc-r);
   box-shadow:var(--mc-lift-2);
   -webkit-backdrop-filter:none; backdrop-filter:none;
 }
-.mc-page .mc-st dt span,.mc-page .mc-ed-bar span{color:var(--mc-green)}
+.mc-page .mc-st dt span,.mc-page .mc-ed-bar span{color:var(--mc-botanical)}
 
 /* ---------- action ----------
-   style.css paints .btn-primary with a shine via :root[data-theme] :is(...),
+   style.css paints .btn-primary with a shine through :root[data-theme] :is(…),
    which outranks a plain .mc-page .btn-primary, so these carry one extra class
    and reset background-image explicitly. */
 .mc-page .btn{border-radius:999px;box-shadow:none;border:1px solid transparent;font-weight:700}
 .mc-page .btn.btn-primary{
-  background-image:none;
-  background:var(--mc-green-deep);
-  color:var(--mc-mint);
-  border-color:transparent;
-  box-shadow:0 12px 30px -14px rgba(76,125,91,.8);
+  background-image:none; background:var(--mc-olive); color:var(--mc-ivory);
+  border-color:transparent; box-shadow:var(--mc-lift);
 }
-.mc-page .btn.btn-primary:hover{background:#568C67;color:var(--mc-mint);transform:translateY(-2px)}
-.mc-page .mc-hero-t .btn.btn-primary{background:var(--mc-ink);color:var(--mc-mint);box-shadow:0 12px 30px -16px rgba(0,0,0,.6)}
-.mc-page .mc-hero-t .btn.btn-primary:hover{background:#16281B;color:var(--mc-mint)}
+.mc-page .btn.btn-primary:hover{background:#44591F;color:var(--mc-ivory);transform:translateY(-2px)}
 .mc-page .btn.btn-ghost{background-image:none;background:transparent;border-color:var(--mc-line-2);color:var(--mc-text)}
-.mc-page .mc-hero-t .btn.btn-ghost{background:transparent;border-color:rgba(12,24,16,.38);color:var(--mc-ink)}
-.mc-page .mc-hero-t .btn.btn-ghost:hover{background:rgba(12,24,16,.08);color:var(--mc-ink)}
+.mc-page .mc-hero-t .btn.btn-ghost{background:transparent;border-color:rgba(52,69,27,.42);color:var(--mc-olive)}
+.mc-page .mc-hero-t .btn.btn-ghost:hover{background:rgba(52,69,27,.09);color:var(--mc-olive)}
 .mc-page .btn:active{transform:translateY(1px)}
 .mc-page .mc-login{
   border-radius:999px; box-shadow:none; background-image:none;
-  background:var(--mc-green-deep); color:var(--mc-mint);
+  background:var(--mc-olive); color:var(--mc-ivory);
 }
-.mc-page .mc-login::after{background:var(--mc-green);color:var(--mc-ink)}
-.mc-page :is(.mc-all,.mc-more,.mc-links a,.mc-rel a,.mc-prose a){color:var(--mc-green)}
+.mc-page .mc-login::after{background:var(--mc-botanical);color:var(--mc-olive)}
+.mc-page :is(.mc-all,.mc-more,.mc-links a,.mc-rel a,.mc-prose a){color:var(--mc-accent)}
 
 /* ---------- chips, tags, controls ---------- */
 .mc-page :is(.mc-chip,.mc-tagbtn){
@@ -434,57 +434,72 @@ body.mc-page{
   border-radius:999px; box-shadow:none; color:var(--mc-muted);
 }
 .mc-page :is(a.mc-chip,.mc-tagbtn):hover{background:var(--mc-panel-hi);border-color:var(--mc-line-2);color:var(--mc-text);box-shadow:none}
-.mc-page .mc-tagbtn[aria-pressed="true"],.mc-page .mc-tagbtn.on{background:var(--mc-green);border-color:var(--mc-green);color:var(--mc-ink);box-shadow:none}
+.mc-page .mc-tagbtn[aria-pressed="true"],.mc-page .mc-tagbtn.on{background:var(--mc-accent);border-color:var(--mc-accent);color:var(--mc-on-accent);box-shadow:none}
 .mc-page :is(.mc-f input,.mc-f select,input[type=search],input[type=text],select){
-  background:var(--mc-panel-2); border:1px solid var(--mc-line); border-radius:999px; box-shadow:none; color:var(--mc-text);
+  background:var(--mc-panel); border:1px solid var(--mc-line-2); border-radius:999px; box-shadow:none; color:var(--mc-text);
 }
 
 /* ---------- code ---------- */
-.mc-page{--mc-code-bg:#101310}
-:root[data-theme="light"] .mc-page{--mc-code-bg:#F4F9F4}
+.mc-page{--mc-code-bg:#20231C}
+:root[data-theme="light"] .mc-page{--mc-code-bg:#20231C}
 .mc-page .mc-code{
   background:var(--mc-code-bg); border:1px solid var(--mc-line); border-radius:var(--mc-r-sm);
   box-shadow:var(--mc-lift); -webkit-backdrop-filter:none; backdrop-filter:none;
 }
-.mc-page .mc-copy{border-radius:999px;border-color:var(--mc-line-2)}
+.mc-page .mc-code pre,.mc-page .mc-code figcaption{color:var(--mc-ivory)}
+.mc-page .mc-copy{border-radius:999px;border-color:rgba(247,246,239,.3);color:var(--mc-ivory)}
 .mc-page .mc-scard .mc-code{border-radius:0;border:0;border-top:1px solid var(--mc-line);box-shadow:none}
 
 /* ---------- the roadmap reads as a path, not five empty boxes ---------- */
-.mc-page .mc-stages{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.mc-page .mc-stages li{border-radius:var(--mc-r-sm);padding:16px 18px;position:relative;overflow:hidden}
-.mc-page .mc-stages li::before{
-  content:""; position:absolute; left:0; right:0; top:0; height:3px;
-  background:var(--mc-line-2);
-}
-.mc-page .mc-stages li.is-done::before{background:var(--mc-green)}
-.mc-page .mc-stages li.is-cur::before{background:linear-gradient(90deg,var(--mc-green-lo),var(--mc-green-deep))}
-.mc-page .mc-stages li.is-cur{border-color:var(--mc-green);box-shadow:var(--mc-lift)}
+.mc-page .mc-stages{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.mc-page .mc-stages li{border-radius:var(--mc-r-sm);padding:16px;position:relative;overflow:hidden}
+.mc-page .mc-stages li::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--mc-line-2)}
+.mc-page .mc-stages li.is-done::before{background:var(--mc-olive)}
+.mc-page .mc-stages li.is-cur::before{background:var(--mc-grad)}
+.mc-page .mc-stages li.is-cur{border-color:var(--mc-sage)}
 .mc-page .mc-stage-n{color:var(--mc-muted)}
-.mc-page .mc-stages li.is-cur .mc-stage-n,.mc-page .mc-stages li.is-done .mc-stage-n{color:var(--mc-green)}
+.mc-page .mc-stages li:is(.is-cur,.is-done) .mc-stage-n{color:var(--mc-accent)}
 .mc-page .mc-timeline::before{background:var(--mc-line-2);width:2px;box-shadow:none}
 .mc-page .mc-dot{border-color:var(--mc-line-2);background:var(--mc-ground);box-shadow:none}
-.mc-page .mc-ms.st-completed .mc-dot{border-color:var(--mc-green);background:var(--mc-green)}
-.mc-page .mc-ms.st-learning .mc-dot,.mc-page .mc-ms.st-practicing .mc-dot{border-color:var(--mc-green-lo)}
+.mc-page .mc-ms.st-completed .mc-dot{border-color:var(--mc-accent);background:var(--mc-accent)}
+.mc-page .mc-ms.st-learning .mc-dot,.mc-page .mc-ms.st-practicing .mc-dot{border-color:var(--mc-sage)}
 
-/* status colours, on the new ground */
-.mc-page :is(.mc-chip.st-released,.mc-chip.ls-completed,.mc-ok){border-color:rgba(127,186,143,.45);color:var(--mc-green)}
-.mc-page :is(.mc-chip.st-development,.mc-chip.st-prototype,.mc-chip.st-testing,.mc-chip.ls-learning,.mc-chip.ls-practicing){border-color:rgba(168,207,179,.45);color:var(--mc-green-lo)}
-.mc-page .mc-philo,.mc-page .mc-cursor{color:var(--mc-green)}
-.mc-page .mc-cursor{background:var(--mc-green)}
+/* status colours: Sage carries charcoal, never white */
+.mc-page :is(.mc-chip.st-released,.mc-chip.ls-completed,.mc-ok){border-color:var(--mc-sage);color:var(--mc-accent)}
+.mc-page :is(.mc-chip.st-development,.mc-chip.st-prototype,.mc-chip.st-testing,.mc-chip.ls-learning,.mc-chip.ls-practicing){border-color:var(--mc-sage);color:var(--mc-muted)}
+.mc-page .mc-philo,.mc-page .mc-cursor{color:var(--mc-accent)}
+.mc-page .mc-cursor{background:var(--mc-accent)}
 
-/* ---------- rhythm ---------- */
-.mc-page .mc-sec{border-top:1px solid var(--mc-line);padding:clamp(40px,5.5vw,72px) 0}
-.mc-page .mc-sec-h{margin-bottom:26px;align-items:center}
-.mc-page .mc-sec-h h2{letter-spacing:-.02em}
-.mc-page .mc-grid{gap:20px}
+/* ---------- rhythm: the pack's 8px grid ---------- */
+.mc-page .mc-sec{border-top:1px solid var(--mc-line);padding:48px 0}
+.mc-page .mc-sec-h{margin-bottom:24px;align-items:center}
+.mc-page .mc-sec-h h2{letter-spacing:-.02em;color:var(--mc-text)}
+.mc-page .mc-grid{gap:24px}
 
-.mc-page :is(a,button,select,input,pre):focus-visible{outline:2px solid var(--mc-green);outline-offset:3px}
-.mc-page .mc-hero-t :is(a,button):focus-visible{outline-color:var(--mc-ink)}
+.mc-page :is(a,button,select,input,pre):focus-visible{outline:2px solid var(--mc-accent);outline-offset:3px}
+.mc-page .mc-hero-t :is(a,button):focus-visible{outline-color:var(--mc-olive)}
 
-@media (max-width:900px){
-  .mc-page .mc-hero-t{padding:clamp(22px,5vw,32px)}
-}
+@media (max-width:900px){.mc-page .mc-hero-t{padding:24px}}
 @media (prefers-reduced-motion:reduce){
   .mc-page :is(.mc-card,.mc-seq a,.mc-follow-a){transition:none}
   .mc-page :is(.mc-card,.mc-seq a,.mc-follow-a):hover{transform:none}
 }
+
+/* Code sits on Charcoal in BOTH themes, as the pack's code block does, so the
+   syntax palette has to be the dark one in both. maxcode.css sets a light
+   code foreground under [data-theme="light"]; left alone that put near-black
+   text on the charcoal card and the terminal read as empty. */
+.mc-page,:root[data-theme="light"] .mc-page{
+  --mc-code-fg:#F7F6EF;
+  --mc-com:#949E86;      /* 5.0:1 on charcoal */
+  --mc-kw:#A8C85A;
+  --mc-str:#DCE9B1;
+  --mc-num:#C6D98F;
+  --mc-fn:#DBD5C8;
+  --mc-term:#A8C85A;
+}
+.mc-page .mc-ed-bar{color:var(--mc-com);border-bottom-color:rgba(247,246,239,.14)}
+.mc-page .mc-st dd{color:var(--mc-ivory)}
+.mc-page .mc-st dd .mc-muted,.mc-page .mc-st time,.mc-page .mc-st-foot{color:var(--mc-com)}
+.mc-page .mc-st dd a{color:var(--mc-ivory);text-decoration-color:rgba(247,246,239,.45)}
+.mc-page .mc-code figcaption{border-bottom-color:rgba(247,246,239,.14)}
