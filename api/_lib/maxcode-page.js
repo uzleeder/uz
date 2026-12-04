@@ -7,6 +7,8 @@
 //   GET /api/content?mcsitemap=1                      → sitemap of the published Max’s Code pages
 //   GET /api/content?mcsync=1  + Authorization: Bearer CRON_SECRET → daily YouTube sync (Vercel Cron; refused without the secret)
 // Canonical addresses are https://code.uzleeder.uz/… (uzleeder.uz/maxcode redirects here).
+const { readFile } = require("node:fs/promises");
+const { join } = require("node:path");
 const mc = require("./maxcode");
 const { json } = require("./http");
 const { requireAuth } = require("./auth");
@@ -221,7 +223,7 @@ async function handle(req, res) {
   if (q.mcpage !== undefined) {
     const base = origin(req);
     let html;
-    try { const r = await fetch(base + "/maxcode.html"); if (!r.ok) throw new Error("maxcode.html " + r.status); html = await r.text(); }
+    try { html = await readFile(join(__dirname, "../../maxcode.html"), "utf8"); }
     catch (e) {
       console.error("maxcode page: static page unavailable:", e.message);
       res.statusCode = 503; res.setHeader("Content-Type", "text/html; charset=utf-8"); res.setHeader("Cache-Control", "no-store");
