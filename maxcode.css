@@ -553,3 +553,40 @@ body.mc-page{background:var(--mc-ground);color:var(--mc-text)}
 .mc-page .mc-toc a:hover{color:var(--mc-accent);text-decoration:underline}
 .mc-page .mc-dotsep{margin:0 8px;opacity:.55}
 .mc-page .mc-prose :is(h2,h3,h4){scroll-margin-top:90px}
+
+/* ---------- ambience and elevation ----------
+   style.css paints a site-wide wash on body::before in the UzLeeder brand red
+   (#D0182F at 12%). Overriding body's own background left that pseudo-element
+   untouched, so a pink haze sat over this page's ivory. Retuned to the Max's
+   Code greens rather than deleted: the depth is wanted, the hue was not.
+
+   Shadows are tinted with Charcoal rather than pure black. On a warm ivory
+   ground a neutral-black shadow reads grey and slightly dirty; the palette's
+   own near-black keeps it in family. On dark surfaces a tinted shadow is
+   invisible, so that theme uses real black and leans on the surface step. */
+body.mc-page::before{
+  background:
+    radial-gradient(36vmax 36vmax at 14% 10%, rgba(168,200,90,.16), transparent 62%),
+    radial-gradient(30vmax 30vmax at 86% 4%, rgba(52,69,27,.10), transparent 60%);
+}
+:root[data-theme="light"] .mc-page{
+  --mc-sh-1:0 1px 2px rgba(32,35,28,.05), 0 2px 8px -2px rgba(32,35,28,.06);
+  --mc-sh-2:0 2px 4px rgba(32,35,28,.06), 0 14px 30px -10px rgba(32,35,28,.14);
+  --mc-sh-3:0 28px 60px -18px rgba(32,35,28,.24);
+}
+:root:not([data-theme="light"]) .mc-page{
+  --mc-sh-1:0 1px 2px rgba(0,0,0,.45);
+  --mc-sh-2:0 16px 36px -18px rgba(0,0,0,.75);
+  --mc-sh-3:0 32px 68px -22px rgba(0,0,0,.85);
+}
+/* the two earlier ad-hoc values become the scale's rest and raised steps */
+.mc-page{--mc-lift:var(--mc-sh-1);--mc-lift-2:var(--mc-sh-2)}
+
+/* resting cards sit at step 1; only what is lifted off the page goes higher */
+.mc-page :is(.mc-card,.mc-stages li,.mc-seq a,.mc-topics li,.mc-connected,
+             .mc-follow-a,.mc-highlights li,.mc-hit){box-shadow:var(--mc-sh-1)}
+.mc-page :is(.mc-card,.mc-seq a,.mc-follow-a):hover{box-shadow:var(--mc-sh-2)}
+.mc-page :is(.mc-hero-t,.mc-editor,.mc-status){box-shadow:var(--mc-sh-2)}
+.mc-page .mc-code{box-shadow:var(--mc-sh-1)}
+.mc-page .mc-toc{box-shadow:none}          /* a hairline is enough inside prose */
+.mc-page .mc-sub.scrolled{box-shadow:var(--mc-sh-2)}
