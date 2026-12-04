@@ -92,7 +92,7 @@ svg use{pointer-events:none}
 .mc-hd{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
   border-bottom:1px solid var(--line);transition:box-shadow .2s,border-color .2s}
 .mc-hd.scrolled{box-shadow:var(--sh-2);border-bottom-color:var(--line-2)}
-.mc-hd-in{max-width:var(--wrap-wide);display:flex;align-items:center;gap:20px;height:var(--hd-h)}
+.mc-hd-in{max-width:1720px;display:flex;align-items:center;gap:20px;height:var(--hd-h)}
 .mc-brand{display:flex;align-items:center;gap:12px;flex:none}
 .mc-brand-sep{color:var(--line-3);font:300 1.4rem/1 var(--mono)}
 /* UzLeeder badge — the company's own lockup and colours */
@@ -110,9 +110,10 @@ svg use{pointer-events:none}
 .mc-mark{width:36px;height:27px;flex:none}
 .mc-mark .mk-1{fill:var(--mark-ink)}.mc-mark .mk-2{fill:var(--mark-accent)}
 .mc-lockup-w{padding-left:10px;border-left:1.5px solid var(--line-3);font:800 .92rem/1 var(--font);letter-spacing:.08em;text-transform:uppercase}
-.mc-beta{padding:2px 7px;border:1px solid var(--accent-line);border-radius:var(--pill);color:var(--accent-ink);font:600 .6rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.mc-hd .mc-lockup-w{display:grid;gap:5px;font-size:1rem;letter-spacing:.025em}
+.mc-lockup-tagline{color:var(--accent-ink);font:600 .7rem/1.2 var(--font);letter-spacing:normal;text-transform:none}
 /* nav */
-.mc-nav{display:flex;align-items:center;gap:2px;flex:1;justify-content:center;min-width:0}
+.mc-nav{display:flex;align-items:center;gap:2px;flex:1 0 auto;justify-content:center}
 .mc-nav a{position:relative;padding:8px 11px;border-radius:var(--pill);color:var(--muted);font-weight:600;font-size:.9rem;white-space:nowrap;transition:color .15s,background-color .15s}
 .mc-nav a:hover{color:var(--text);background:var(--panel-2)}
 .mc-nav a[aria-current="page"]{color:var(--text);background:var(--panel-2)}
@@ -569,16 +570,16 @@ a.mc-topic:hover{border-color:var(--line-3)}
 .mc-noscript{padding:64px 24px}
 
 /* ---------- responsive ---------- */
-@media (max-width:1480px){
+@media (max-width:1660px){
+  .mc-lockup-tagline{display:none}
   .mc-uzl-tag{display:none}
   .mc-hd-in{gap:14px}
   .mc-nav a{padding:8px 8px;font-size:.86rem}
   .mc-search-l,.mc-kbd#mcKbd{display:none}
   .mc-search-btn{width:36px;padding:0;justify-content:center}
 }
-@media (max-width:1280px){
+@media (max-width:1500px){
   .mc-nav a{padding:8px 7px;font-size:.84rem}
-  .mc-nav a[data-sec=""]{display:none}
   .mc-uzl-t{display:none}
   .mc-uzl{padding:6px 8px}
 }
@@ -589,7 +590,7 @@ a.mc-topic:hover{border-color:var(--line-3)}
   .mc-aside{display:none}
   .mc-toc-inline{display:block}
 }
-@media (max-width:1200px){
+@media (max-width:1280px){
   .mc-nav{display:none}
   .mc-menu-btn{display:inline-grid}
   .mc-hd .mc-login{display:none}
@@ -614,8 +615,7 @@ a.mc-topic:hover{border-color:var(--line-3)}
   .mc-hd .mc-theme{display:none}
   .mc-brand{gap:8px}
   .mc-brand-sep{display:none}
-  .mc-lockup-w{font-size:.82rem;letter-spacing:.06em;padding-left:8px}
-  .mc-lockup .mc-beta{display:none}
+  .mc-hd .mc-lockup-w{font-size:.82rem;letter-spacing:.06em;padding-left:8px}
   .mc-mark{width:30px;height:23px}
   .mc-hero{padding:40px 0 24px}
   .mc-phead{padding:36px 0 22px}

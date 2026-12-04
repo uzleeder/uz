@@ -951,7 +951,9 @@
   }
   menuBtn.addEventListener("click", function () { setMenu(menu.hidden); });
   menu.addEventListener("click", function (e) { if (e.target === menu) setMenu(false); });
-  window.addEventListener("resize", function () { if (!menu.hidden && window.innerWidth > 1200) setMenu(false); });
+  window.addEventListener("resize", function () {
+    if (!menu.hidden && getComputedStyle(menuBtn).display === "none") setMenu(false);
+  });
 
   /* ---------- theme + language ---------- */
   function toggleTheme() { var th = root.getAttribute("data-theme") === "light" ? "dark" : "light"; root.setAttribute("data-theme", th); try { localStorage.setItem("mc_theme", th); } catch (e) {} var m = $('meta[name="theme-color"]'); if (m) m.setAttribute("content", th === "light" ? "#F7F6EF" : "#0f110d"); }
