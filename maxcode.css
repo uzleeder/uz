@@ -32,11 +32,12 @@
 }
 :root,:root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0F110D; --bg-2:#13160F; --panel:#171A13; --panel-2:#1E2219; --panel-3:#262B20;
+  --bg:#151812; --bg-2:#1A1D16; --panel:var(--charcoal); --panel-2:#292E22; --panel-3:#33392A;
   --line:rgba(247,246,239,.08); --line-2:rgba(247,246,239,.16); --line-3:rgba(247,246,239,.26);
-  --text:#F3F2EA; --text-2:#D3D5C8; --muted:#A3A898; --faint:#7D8272;
-  --accent:#A8C85A; --accent-ink:#C3DB82; --on-accent:#16190F; --accent-soft:rgba(168,200,90,.12); --accent-line:rgba(168,200,90,.35);
-  --mark-ink:#A8C85A; --mark-accent:#DCE9B1;
+  --text:var(--ivory); --text-2:#D3D5C8; --muted:#B4BAA9; --faint:#A3A995;
+  --accent:var(--botanical); --accent-ink:var(--light-bot); --on-accent:#16190F; --accent-soft:rgba(168,200,90,.12); --accent-line:rgba(168,200,90,.35);
+  --mark-ink:var(--light-bot); --mark-accent:var(--botanical);
+  --grad:linear-gradient(90deg,var(--light-bot),var(--botanical));
   --ok:#A8C85A; --warn:#E2C27D; --info:#9FC5E8; --danger:#F08A7A;
   --sh-1:0 1px 2px rgba(0,0,0,.4);
   --sh-2:0 18px 40px -20px rgba(0,0,0,.8);
@@ -50,6 +51,7 @@
   --text:#20231C; --text-2:#3A3F33; --muted:#5A6050; --faint:#767C6B;
   --accent:#34451B; --accent-ink:#34451B; --on-accent:#F7F6EF; --accent-soft:rgba(52,69,27,.08); --accent-line:rgba(52,69,27,.3);
   --mark-ink:#34451B; --mark-accent:#A8C85A;
+  --grad:linear-gradient(90deg,var(--botanical),var(--olive));
   --ok:#3D6B1F; --warn:#8A5A00; --info:#1F5F8B; --danger:#A3321F;
   --uzl-red:#d0182f; --uzl-inner:#1c2233; --uzl-ink:#1c2233;
   --sh-1:0 1px 2px rgba(32,35,28,.05),0 2px 8px -2px rgba(32,35,28,.06);
@@ -92,6 +94,8 @@ svg use{pointer-events:none}
 .mc-hd{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
   border-bottom:1px solid var(--line);transition:box-shadow .2s,border-color .2s}
 .mc-hd.scrolled{box-shadow:var(--sh-2);border-bottom-color:var(--line-2)}
+:root[data-theme="dark"] .mc-hd{background:color-mix(in srgb,var(--panel) 94%,transparent)}
+:root[data-theme="dark"] .mc-nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink)}
 .mc-hd-in{max-width:1720px;display:flex;align-items:center;gap:20px;height:var(--hd-h)}
 .mc-brand{display:flex;align-items:center;gap:12px;flex:none}
 .mc-brand-sep{color:var(--line-3);font:300 1.4rem/1 var(--mono)}

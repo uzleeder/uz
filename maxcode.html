@@ -7,7 +7,7 @@
 <meta name="description" content="An open record of Max’s journey through programming, software engineering, artificial intelligence and the technologies shaping tomorrow."/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://code.uzleeder.uz"/>
-<meta name="theme-color" content="#0f110d"/>
+<meta name="theme-color" content="#20231C"/>
 <meta name="color-scheme" content="dark light"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <link rel="icon" type="image/svg+xml" href="/maxcode-icon.svg"/>
@@ -28,18 +28,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/maxcode.css?v=38"/>
+<link rel="stylesheet" href="/maxcode.css?v=39"/>
 <script>
   // pre-paint: the saved theme (dark is the default), so the page never flashes the other one
   (function () {
     var d = document.documentElement, t = null;
     d.classList.add("js");
     try { t = localStorage.getItem("mc_theme") || localStorage.getItem("uzleeder_theme"); } catch (e) {}
-    d.setAttribute("data-theme", t === "light" ? "light" : "dark");
+    var theme = t === "light" ? "light" : "dark";
+    d.setAttribute("data-theme", theme);
+    document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#F7F6EF" : "#20231C";
   })();
 </script>
 <script src="/maxcode-md.js?v=3" defer></script>
-<script src="/maxcode.js?v=33" defer></script>
+<script src="/maxcode.js?v=34" defer></script>
 <script src="/uz-latin.js?v=2"></script>
 </head>
 <body class="mc-page">
@@ -82,7 +84,7 @@
       <div class="mc-lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="uz" aria-pressed="false">UZ</button>
       </div>
-      <button class="mc-icon-btn mc-theme" id="themeToggle" type="button" aria-label="Switch between dark and light theme"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button class="mc-icon-btn mc-theme" id="themeToggle" type="button" aria-label="Dark mode"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
       <a class="mc-login" id="mcLogin" href="/app" data-tip="Beta/Demo" aria-label="Login to the learning app (Beta/Demo)"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-en="Login" data-uz="Kirish">Login</span></a>
       <button class="mc-icon-btn mc-menu-btn" id="mcMenuBtn" type="button" aria-label="Open menu" aria-controls="mcMenu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
@@ -94,7 +96,7 @@
     <nav class="mc-menu-nav" aria-label="Max’s Code"></nav>
     <div class="mc-menu-foot">
       <div class="mc-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="uz" aria-pressed="false">UZ</button></div>
-      <button class="mc-icon-btn mc-theme" type="button" data-theme-toggle aria-label="Switch between dark and light theme"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button class="mc-icon-btn mc-theme" type="button" data-theme-toggle aria-label="Dark mode"><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
       <a class="mc-login" href="/app"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-en="Login · Beta/Demo" data-uz="Kirish · Beta/Demo">Login · Beta/Demo</span></a>
     </div>
   </div>

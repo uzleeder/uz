@@ -956,8 +956,20 @@
   });
 
   /* ---------- theme + language ---------- */
-  function toggleTheme() { var th = root.getAttribute("data-theme") === "light" ? "dark" : "light"; root.setAttribute("data-theme", th); try { localStorage.setItem("mc_theme", th); } catch (e) {} var m = $('meta[name="theme-color"]'); if (m) m.setAttribute("content", th === "light" ? "#F7F6EF" : "#0f110d"); }
-  $$("#themeToggle, [data-theme-toggle]").forEach(function (b) { b.addEventListener("click", toggleTheme); });
+  var themeButtons = $$("#themeToggle, [data-theme-toggle]");
+  function syncThemeButtons() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    themeButtons.forEach(function (button) { button.setAttribute("aria-pressed", String(dark)); });
+  }
+  function toggleTheme() {
+    var theme = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", theme);
+    $('meta[name="theme-color"]').content = theme === "light" ? "#F7F6EF" : "#20231C";
+    try { localStorage.setItem("mc_theme", theme); } catch (e) {}
+    syncThemeButtons();
+  }
+  themeButtons.forEach(function (button) { button.addEventListener("click", toggleTheme); });
+  syncThemeButtons();
   function syncLang() {
     root.setAttribute("lang", lang);
     $$("[data-uz][data-en]").forEach(function (el) { el.textContent = lang === "uz" ? el.dataset.uz : el.dataset.en; });
